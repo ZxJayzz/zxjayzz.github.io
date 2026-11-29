@@ -2227,7 +2227,7 @@ body.svc-calc .article-body .lx-calc table.lx-break tr.sum{background:var(--cc-t
 </div>
 <main id='main-content'>
 <!-- ==================== MAIN CONTENT ==================== -->
-<section class='svc-hero calc-hero'><div class='in'><div class='row'><span class='hx-ic k-tax'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><line x1='19' x2='5' y1='5' y2='19' /><circle cx='6.5' cy='6.5' r='2.5' /><circle cx='17.5' cy='17.5' r='2.5' /></svg></span><div><p class='k'><a href='/tools/#calc'>계산기</a></p><h1>전월세 전환 계산기 (월세 전환율 상한)</h1></div></div><div class='rest'><p class='d'>보증금을 줄이고 월세를 늘릴 때, 늘어나는 월세가 얼마까지인지 주택임대차보호법 제7조의2의 산정률로 계산합니다. 집주인에게 받은 제안을 넣으면 그 제안의 전환율과, 계산한 상한 기준액과의 차이도 보여 줍니다.</p><ul class='svc-chips'><li><a href='/tools/'>전체</a></li><li><a href='/tools/#calc' class='on' aria-current='true'>계산기·양식</a></li><li><a href='/tools/law-search.html#from=tab'>법령·판례</a></li><li><a href='/tools/company.html'>회사·사업자</a></li></ul></div></div></section>
+<section class='svc-hero calc-hero'><div class='in'><div class='row'><span class='hx-ic k-tax'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><line x1='19' x2='5' y1='5' y2='19' /><circle cx='6.5' cy='6.5' r='2.5' /><circle cx='17.5' cy='17.5' r='2.5' /></svg></span><div><p class='k'><a href='/tools/#calc'>계산기</a></p><h1>전월세 전환 계산기 (월세 전환율 상한)</h1></div></div><div class='rest'><p class='d'>보증금을 줄이고 월세를 늘릴 때 늘어나는 월세의 상한을 주택임대차보호법 제7조의2의 산정률로 계산합니다. 집주인의 제안을 넣으면 제안 전환율과 상한액과의 차이를 보여 줍니다.</p><ul class='svc-chips'><li><a href='/tools/'>전체</a></li><li><a href='/tools/#calc' class='on' aria-current='true'>계산기·양식</a></li><li><a href='/tools/law-search.html#from=tab'>법령·판례</a></li><li><a href='/tools/company.html'>회사·사업자</a></li></ul></div></div></section>
 <div class='content-wrap'>
 <div class='main-content'>
 <div class='main section' id='main'><div class='widget Blog' data-version='2' id='Blog1'>
@@ -2295,7 +2295,7 @@ body.svc-calc .article-body .lx-calc table.lx-break tr.sum{background:var(--cc-t
 <li>제7조의2: 보증금의 전부 또는 일부를 월 단위의 차임으로 전환하는 경우에는 전환되는 금액에 ① 대통령령으로 정하는 비율 ② 한국은행에서 공시한 기준금리에 대통령령으로 정하는 이율을 더한 비율 가운데 낮은 비율을 곱한 월차임의 범위를 초과할 수 없습니다</li>
 <li>시행령 제9조: ①의 비율은 연 1할, ②에서 더하는 이율은 연 2퍼센트입니다. 그래서 기준금리가 연 8% 미만이면 '기준금리 + 연 2%'가 낮은 비율이고, 연 8%이면 두 비율이 같으며, 연 8%를 넘으면 연 10%가 낮은 비율입니다</li>
 <li>제10조의2: 임차인이 제7조의2에 따른 월차임 산정률을 초과하여 차임을 지급한 경우에는 초과 지급된 차임 상당금액의 반환을 청구할 수 있습니다</li>
-<li>현재 법령의 산식으로 계산합니다. 기준금리를 바꿔 넣어도 그 시점의 옛 법령은 적용되지 않습니다</li>
+<li>기준금리를 바꿔 넣어도 현행 법령의 산식으로 계산합니다.</li>
 <li>원문: <a href="/tools/law-search.html#law=001248&amp;from=calc">로노믹스 법령 검색</a> · <a href="https://www.law.go.kr/법령/주택임대차보호법/제7조의2" rel="noopener">국가법령정보센터</a> · <a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200643" rel="noopener">한국은행 기준금리 추이</a></li>
 </ul>
 </div>
@@ -2354,7 +2354,7 @@ function calc(){var d0=lxNum($('w_dep0')),r0=lxNum($('w_rent0'),10),d1=lxNum($('
 ['w_dep0','w_rent0','w_dep1','w_rent1','w_base'].forEach(function(id){$(id).addEventListener('input',calc)});calc();
 })();
 </script>
-<p class="lx-note">이 계산기는 정보 제공 목적이며 개별 사안의 법률 자문을 대신하지 않습니다. 근거: 주택임대차보호법(법률 제21065호, 2026년 1월 2일 시행) 제7조의2·제10조의2, 같은 법 시행령(대통령령 제36423호, 2026년 7월 1일 시행) 제9조(국가법령정보센터, 2026년 11월 4일 확인), 한국은행 기준금리 연 3.00%(2026년 8월 27일 변경, 2026년 11월 4일 한국은행 누리집 확인). 마지막 갱신 2026년 11월 4일.</p>
+<p class="lx-note">근거: 주택임대차보호법(법률 제21065호, 2026년 1월 2일 시행) 제7조의2·제10조의2, 같은 법 시행령(대통령령 제36423호, 2026년 7월 1일 시행) 제9조(국가법령정보센터, 2026년 11월 4일 확인), 한국은행 기준금리 연 3.00%(2026년 8월 27일 변경, 2026년 11월 4일 한국은행 누리집 확인). 마지막 갱신 2026년 11월 4일.</p>
 <h2>이어서 볼 글</h2>
 <p>갱신 때 집주인이 월세 전환을 요구할 수 있는지와 이 상한이 어디서 나왔는지는 <a href="/2026/08/jeonse-to-wolse-conversion-rate.html">전세 월세 전환율 계산법, 갱신 때 거절할 수 있을까</a>에, 갱신할 때 임대료를 올릴 수 있는 폭은 <a href="/2026/08/housing-lease-renewal-dispute.html">전월세 갱신 거절과 5% 인상, 법이 정한 경계선</a>에 정리했습니다.</p>
 
@@ -2372,7 +2372,7 @@ function calc(){var d0=lxNum($('w_dep0')),r0=lxNum($('w_rent0'),10),d1=lxNum($('
 <div class='sidebar-widget about-widget'>
 <h3 class='about-brand'>Law<span class='accent'>nomics</span></h3>
 <p class='about-tagline-kr'>법과 숫자로 지키는 내 돈</p>
-<p>가족&#183;상속, 부동산&#183;임대차, 세금&#183;재테크, 금전&#183;분쟁을 조문과 숫자로 풀어 씁니다.</p>
+
 <a class='subscribe-btn' href='https://www.threads.com/@lawnomics_kr' target='_blank'>Threads 팔로우</a>
 </div>
 <!-- Categories -->
@@ -2428,11 +2428,13 @@ function calc(){var d0=lxNum($('w_dep0')),r0=lxNum($('w_rent0'),10),d1=lxNum($('
 <div class='footer-content'>
 <h3 class='footer-brand'>Law<span class='accent'>nomics</span></h3>
 <p class='footer-tagline'>법과 숫자로 지키는 내 돈</p>
-<p class='footer-disclaimer'>본 블로그의 콘텐츠는 정보 제공 목적이며, 특정 투자를 권유하거나 법률 자문을 제공하지 않습니다. 투자 및 법률 관련 결정은 반드시 전문가와 상담하시기 바랍니다.</p>
+<p class='footer-disclaimer'>참고용 일반 정보입니다.</p>
 <div class='footer-links'>
 <a href='https://www.lawnomics.com/p/blog-page_545.html'>소개</a>
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/p/editorial-policy.html'>편집 원칙</a>
+<span class='footer-links-sep'>&#183;</span>
+<a href='https://www.lawnomics.com/p/how-we-work.html'>만드는 방식</a>
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/p/blog-page_09.html'>면책조항</a>
 <span class='footer-links-sep'>&#183;</span>
@@ -2444,6 +2446,7 @@ function calc(){var d0=lxNum($('w_dep0')),r0=lxNum($('w_rent0'),10),d1=lxNum($('
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/feed.xml'>RSS</a>
 </div>
+<p class='footer-copyright footer-biz'>로리움 컨설팅 · 대표자 김준현 · 사업자등록번호 870-10-03142 · 서울특별시 강남구 강남대로 374, B3층 B211-4호(역삼동, 케이스퀘어) · 전화 010-5837-6894 · lawriumconsulting@gmail.com</p>
 <p class='footer-copyright'>&#169; 로리움 컨설팅 (Lawrium Consulting)</p>
 </div>
 </div>

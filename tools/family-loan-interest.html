@@ -2365,11 +2365,11 @@ function calc(){var A=amt(),P=paid(),B=bp($('l_rate'));
 <li>여러 번 나누어 빌렸다면 빌린 날마다 따로 계산하지만(상속세 및 증여세법 시행령 제31조의4 제3항), 증여일부터 거슬러 1년 안에 동일한 거래가 또 있으면 각 거래의 이익을 합산해 1천만원 기준을 따집니다(상속세 및 증여세법 제43조 제2항, 같은 법 시행령 제32조의4 제9호). 이 계산기는 입력한 한 건만 계산합니다.</li>
 <li>특수관계인이 아닌 사람 사이의 거래라면, 거래의 관행상 정당한 사유가 없는 경우에만 이 규정을 적용합니다(상속세 및 증여세법 제41조의4 제3항).</li>
 <li>법인에게 빌린 경우에는 법인세법 시행령 제89조 제3항에 따른 이자율을 적정 이자율로 봅니다(상속세 및 증여세법 시행령 제31조의4 제1항 단서). 이 계산기는 개인에게 빌린 경우만 계산합니다.</li>
-<li>차이는 실제로 지급한 이자를 빼서 계산합니다(상속세 및 증여세법 제41조의4 제1항 제2호). 차용증에 이자를 적었더라도 지급하지 않았다면 지급한 금액만 뺍니다.</li>
-<li>이 계산은 빌린 돈을 차용으로 보는 것을 전제로 합니다. 빌린 돈 자체가 증여인지는 이 계산과 따로 판단합니다.</li>
+<li>차용증에 적은 이자와 관계없이 실제로 지급한 이자만 뺍니다(상속세 및 증여세법 제41조의4 제1항 제2호).</li>
+<li>빌린 돈을 차용으로 보고 계산합니다. 원금 자체가 증여인지는 별도로 판단합니다.</li>
 <li>무이자라면 빌린 금액이 217,391,304원 이하일 때 1년 차이가 1천만원 미만입니다.</li>
 </ul>
-<p class="lx-note">이 계산기는 정보 제공 목적이며 개별 사안의 법률·세무 자문을 대신하지 않습니다. 근거: 상속세 및 증여세법(법률 제21065호, 2026년 1월 2일 시행) 제41조의4와 제43조 제2항, 같은 법 시행령(대통령령 제36741호, 2026년 10월 1일 시행) 제31조의4와 제32조의4 제9호, 같은 법 시행규칙(재정경제부령 제15호, 2026년 3월 20일 시행) 제10조의5, 법인세법 시행규칙(재정경제부령 제37호, 2026년 7월 1일 시행) 제43조 제2항(국가법령정보센터, 2026년 11월 10일 확인). 마지막 갱신 2026년 11월 10일.</p>
+<p class="lx-note">근거: 상속세 및 증여세법(법률 제21065호, 2026년 1월 2일 시행) 제41조의4와 제43조 제2항, 같은 법 시행령(대통령령 제36741호, 2026년 10월 1일 시행) 제31조의4와 제32조의4 제9호, 같은 법 시행규칙(재정경제부령 제15호, 2026년 3월 20일 시행) 제10조의5, 법인세법 시행규칙(재정경제부령 제37호, 2026년 7월 1일 시행) 제43조 제2항(국가법령정보센터, 2026년 11월 10일 확인). 마지막 갱신 2026년 11월 10일.</p>
 <h2>이어서 볼 글</h2>
 <p>4.6%가 어디서 나온 숫자인지는 <a href="/2026/08/family-loan-46-percent-origin.html">차용증 이자 4.6%는 어디서 나온 숫자인가</a>에, 무이자로 빌릴 때 따질 것은 <a href="/2026/08/family-loan-interest-free-limit.html">가족 간 차용증 무이자, 2억 1,700만원까지 될까</a>에, 증여세 면제한도와 계산은 <a href="/2026/11/gift-tax-exemption-calculation.html">증여세 면제한도와 계산법, 10년 합산까지</a>에 정리했습니다.</p>
 
@@ -2387,7 +2387,7 @@ function calc(){var A=amt(),P=paid(),B=bp($('l_rate'));
 <div class='sidebar-widget about-widget'>
 <h3 class='about-brand'>Law<span class='accent'>nomics</span></h3>
 <p class='about-tagline-kr'>법과 숫자로 지키는 내 돈</p>
-<p>가족&#183;상속, 부동산&#183;임대차, 세금&#183;재테크, 금전&#183;분쟁을 조문과 숫자로 풀어 씁니다.</p>
+
 <a class='subscribe-btn' href='https://www.threads.com/@lawnomics_kr' target='_blank'>Threads 팔로우</a>
 </div>
 <!-- Categories -->
@@ -2443,11 +2443,13 @@ function calc(){var A=amt(),P=paid(),B=bp($('l_rate'));
 <div class='footer-content'>
 <h3 class='footer-brand'>Law<span class='accent'>nomics</span></h3>
 <p class='footer-tagline'>법과 숫자로 지키는 내 돈</p>
-<p class='footer-disclaimer'>본 블로그의 콘텐츠는 정보 제공 목적이며, 특정 투자를 권유하거나 법률 자문을 제공하지 않습니다. 투자 및 법률 관련 결정은 반드시 전문가와 상담하시기 바랍니다.</p>
+<p class='footer-disclaimer'>참고용 일반 정보입니다.</p>
 <div class='footer-links'>
 <a href='https://www.lawnomics.com/p/blog-page_545.html'>소개</a>
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/p/editorial-policy.html'>편집 원칙</a>
+<span class='footer-links-sep'>&#183;</span>
+<a href='https://www.lawnomics.com/p/how-we-work.html'>만드는 방식</a>
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/p/blog-page_09.html'>면책조항</a>
 <span class='footer-links-sep'>&#183;</span>
@@ -2459,6 +2461,7 @@ function calc(){var A=amt(),P=paid(),B=bp($('l_rate'));
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/feed.xml'>RSS</a>
 </div>
+<p class='footer-copyright footer-biz'>로리움 컨설팅 · 대표자 김준현 · 사업자등록번호 870-10-03142 · 서울특별시 강남구 강남대로 374, B3층 B211-4호(역삼동, 케이스퀘어) · 전화 010-5837-6894 · lawriumconsulting@gmail.com</p>
 <p class='footer-copyright'>&#169; 로리움 컨설팅 (Lawrium Consulting)</p>
 </div>
 </div>

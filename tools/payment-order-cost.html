@@ -2227,7 +2227,7 @@ body.svc-calc .article-body .lx-calc table.lx-break tr.sum{background:var(--cc-t
 </div>
 <main id='main-content'>
 <!-- ==================== MAIN CONTENT ==================== -->
-<section class='svc-hero calc-hero'><div class='in'><div class='row'><span class='hx-ic k-debt'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M13 16H8'/><path d='M14 8H8'/><path d='M16 12H8'/><path d='M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z'/></svg></span><div><p class='k'><a href='/tools/#calc'>계산기</a></p><h1>지급명령 비용 계산기 (인지액·송달료)</h1></div></div><div class='rest'><p class='d'>지급명령을 신청할 때 법원에 내는 두 가지 비용, 인지액과 송달료를 계산합니다. 인지액은 민사소송 등 인지법 제2조의 소장 인지액에서 10분의 1(제7조 제2항), 송달료는 1회 송달료 × 당사자 수 × 6회분입니다. 같은 금액을 소송으로 갈 때와 비교해 보여 줍니다.</p><ul class='svc-chips'><li><a href='/tools/'>전체</a></li><li><a href='/tools/#calc' class='on' aria-current='true'>계산기·양식</a></li><li><a href='/tools/law-search.html#from=tab'>법령·판례</a></li><li><a href='/tools/company.html'>회사·사업자</a></li></ul></div></div></section>
+<section class='svc-hero calc-hero'><div class='in'><div class='row'><span class='hx-ic k-debt'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M13 16H8'/><path d='M14 8H8'/><path d='M16 12H8'/><path d='M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z'/></svg></span><div><p class='k'><a href='/tools/#calc'>계산기</a></p><h1>지급명령 비용 계산기 (인지액·송달료)</h1></div></div><div class='rest'><p class='d'>지급명령의 인지액은 소장 인지액의 10분의 1(민사소송 등 인지법 제2조·제7조 제2항), 송달료는 1회 송달료에 당사자 수와 6회를 곱한 금액입니다. 같은 청구금액의 소송 비용과 비교합니다.</p><ul class='svc-chips'><li><a href='/tools/'>전체</a></li><li><a href='/tools/#calc' class='on' aria-current='true'>계산기·양식</a></li><li><a href='/tools/law-search.html#from=tab'>법령·판례</a></li><li><a href='/tools/company.html'>회사·사업자</a></li></ul></div></div></section>
 <div class='content-wrap'>
 <div class='main-content'>
 <div class='main section' id='main'><div class='widget Blog' data-version='2' id='Blog1'>
@@ -2314,8 +2314,8 @@ function calc(){var v=lxNum($('p_amt')),n=lxNum($('p_n'),4);
 ['p_amt','p_n'].forEach(function(id){$(id).addEventListener('input',calc)});calc();
 })();
 </script>
-<p class="lx-note">이 계산기는 정보 제공 목적이며 개별 사안의 법률 자문을 대신하지 않습니다. 근거: 민사소송 등 인지법 제2조·제7조(국가법령정보센터, 2026년 10월 24일 다시 확인), 송달료규칙의 시행에 따른 업무처리요령 별표 1의 회차와 1회 송달료 5,640원(법원 e-Post 송달 적용 사건 기준, 2026년 7월 1일부터 — 법제처 생활법령정보 '인지액 및 송달료' 안내와 대전고등법원 2026년 9월 28일 공지로 확인), 소액사건심판규칙 제1조의2, 민사소송법 제27조, 송달료규칙(2026년 10월 24일 조회). 마지막 갱신 2026년 10월 31일.</p>
-<h2>지급명령 뒤에 볼 것</h2>
+<p class="lx-note">근거: 민사소송 등 인지법 제2조·제7조(국가법령정보센터, 2026년 10월 24일 다시 확인), 송달료규칙의 시행에 따른 업무처리요령 별표 1의 회차와 1회 송달료 5,640원(법원 e-Post 송달 적용 사건 기준, 2026년 7월 1일부터 — 법제처 생활법령정보 '인지액 및 송달료' 안내와 대전고등법원 2026년 9월 28일 공지로 확인), 소액사건심판규칙 제1조의2, 민사소송법 제27조, 송달료규칙(2026년 10월 24일 조회). 마지막 갱신 2026년 10월 31일.</p>
+<h2>지급명령의 효력과 이의</h2>
 <p>지급명령은 법원이 채무자를 심문하지 않고 내는 독촉 절차라 인지가 소송의 10분의 1이고, 채무자가 지급명령을 송달받은 날부터 2주 안에 이의를 내지 않으면 확정판결과 같은 효력이 생깁니다(민사소송법 제470조·제474조). 이의가 들어오면 소송으로 넘어가고 그때 인지 차액을 보정합니다(인지법 제7조 제3항). 보증금 회수 절차 전체에서 지급명령이 어느 자리에 오는지는 <a href="/2026/09/jeonse-deposit-recovery-guide.html">전세보증금 못 받을 때, 임차권등기명령부터 지급명령까지</a>에 있습니다.</p>
 
 </div>
@@ -2332,7 +2332,7 @@ function calc(){var v=lxNum($('p_amt')),n=lxNum($('p_n'),4);
 <div class='sidebar-widget about-widget'>
 <h3 class='about-brand'>Law<span class='accent'>nomics</span></h3>
 <p class='about-tagline-kr'>법과 숫자로 지키는 내 돈</p>
-<p>가족&#183;상속, 부동산&#183;임대차, 세금&#183;재테크, 금전&#183;분쟁을 조문과 숫자로 풀어 씁니다.</p>
+
 <a class='subscribe-btn' href='https://www.threads.com/@lawnomics_kr' target='_blank'>Threads 팔로우</a>
 </div>
 <!-- Categories -->
@@ -2388,11 +2388,13 @@ function calc(){var v=lxNum($('p_amt')),n=lxNum($('p_n'),4);
 <div class='footer-content'>
 <h3 class='footer-brand'>Law<span class='accent'>nomics</span></h3>
 <p class='footer-tagline'>법과 숫자로 지키는 내 돈</p>
-<p class='footer-disclaimer'>본 블로그의 콘텐츠는 정보 제공 목적이며, 특정 투자를 권유하거나 법률 자문을 제공하지 않습니다. 투자 및 법률 관련 결정은 반드시 전문가와 상담하시기 바랍니다.</p>
+<p class='footer-disclaimer'>참고용 일반 정보입니다.</p>
 <div class='footer-links'>
 <a href='https://www.lawnomics.com/p/blog-page_545.html'>소개</a>
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/p/editorial-policy.html'>편집 원칙</a>
+<span class='footer-links-sep'>&#183;</span>
+<a href='https://www.lawnomics.com/p/how-we-work.html'>만드는 방식</a>
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/p/blog-page_09.html'>면책조항</a>
 <span class='footer-links-sep'>&#183;</span>
@@ -2404,6 +2406,7 @@ function calc(){var v=lxNum($('p_amt')),n=lxNum($('p_n'),4);
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/feed.xml'>RSS</a>
 </div>
+<p class='footer-copyright footer-biz'>로리움 컨설팅 · 대표자 김준현 · 사업자등록번호 870-10-03142 · 서울특별시 강남구 강남대로 374, B3층 B211-4호(역삼동, 케이스퀘어) · 전화 010-5837-6894 · lawriumconsulting@gmail.com</p>
 <p class='footer-copyright'>&#169; 로리움 컨설팅 (Lawrium Consulting)</p>
 </div>
 </div>

@@ -1970,7 +1970,7 @@ body .tools-sub a{padding:2px 0}
     </div>
   </form>
   <div id="lw-status" class="lw-status" aria-live="polite"></div>
-  <noscript><p class="lw-note"><b>이 도구는 자바스크립트가 켜져 있어야 작동합니다.</b> 브라우저 설정에서 자바스크립트를 켜거나, <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a>에서 직접 검색해 주세요.</p></noscript>
+  <noscript><p class="lw-note">자바스크립트를 켜거나 <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a>에서 검색해 주세요.</p></noscript>
   <div id="lw-out"></div>
 </div>
 <script>
@@ -3261,22 +3261,22 @@ body .tools-sub a{padding:2px 0}
 <p>같은 법령의 시행일을 두 개 골라 조문에서 달라진 부분을 비교할 수 있고, 조문마다 그 조문을 인용한 판례도 바로 볼 수 있습니다.</p>
 
 <h2>자료 출처와 갱신</h2>
-<p>법령, 판례, 법령해석례는 모두 법제처 국가법령정보센터 Open API에서 받습니다. 검색 결과와 시행 버전 목록은 한 번 받은 것을 24시간 다시 쓰고, 그 뒤 요청이 오면 새로 받습니다. 시행일이 정해진 버전의 조문과 판례·해석례 본문은 한 번 받은 뒤 30일 동안 저장해 둔 것을 보여 줍니다. 국가법령정보센터에서 최신 자료를 다시 받지 못할 때(응답이 없거나 이 서버의 호출 상한에 걸린 때)는 기간이 지난 사본이라도 저장된 사본임을 알리고(받은 시각이 있으면 함께) 최대 30일 더 보여 줍니다. 화면마다 있는 'law.go.kr 원문' 링크로 국가법령정보센터의 같은 문서를 열 수 있습니다.</p>
-<p>국가법령정보센터는 제공하는 법령정보에 법적 효력이 없고 효력은 관보 등에 있다고 안내합니다. 효력이 중요한 일에는 관보와 원문을 함께 확인하시기 바랍니다.</p>
+<p>법령, 판례, 법령해석례는 법제처 국가법령정보센터 Open API에서 받습니다. 최신 자료를 받지 못해 사본을 보여 줄 때는 사본임을 알리고, 받은 시각이 있으면 함께 표시합니다. ‘law.go.kr 원문’에서 같은 문서를 열 수 있습니다.</p>
+<p>법적 효력을 확인하려면 관보와 법령 원문을 함께 확인해 주세요.</p>
 <h2>자주 묻는 질문</h2>
 <h3>조례도 찾을 수 있나요?</h3>
 <p>지금은 법률, 대통령령, 총리령·부령, 대법원규칙 같은 국가 법령과 판례, 법령해석례만 다룹니다. 조례·규칙 같은 자치법규는 국가법령정보센터에서 찾을 수 있습니다.</p>
 <h3>판례가 모두 나오나요?</h3>
-<p>국가법령정보센터 Open API로 공개된 판례만 나옵니다. 이 API에 실리지 않은 판결은 검색되지 않습니다.</p>
+<p>국가법령정보센터 Open API에서 공개한 판례만 검색됩니다.</p>
 <h3>판결문 속 조문 링크는 어느 버전으로 가나요?</h3>
 <p>판결이 선고된 날(해석례는 회신한 날) 시행되던 버전으로 갑니다. 그 날 시행되던 버전을 찾지 못하면 그 법령의 기본 버전(대개 현행)을 열고 화면 위에 그 사실을 알립니다. '구 ○○법'이나 '법률 제○호로 개정된 ○○법'처럼 특정 과거 판을 가리키는 인용, 외국 법 인용에는 링크를 걸지 않습니다.</p>
-<h3>조문이나 판결문을 잘라서 보여 주지는 않나요?</h3>
-<p>조문, 판결 전문, 해석례 이유는 요약하지 않고 받은 그대로 보여 줍니다. 다만 조문 속 그림은 글로 옮긴 계산식이 있으면 그 글만 남기고, 없으면 '그림: 국가법령정보센터 원문에서 확인' 표시로 바꿉니다. 국세법령정보시스템에만 전문이 있는 판례는 사건 정보만 보여 주고 전문은 그 사이트로 안내합니다. 긴 법령은 '조문 목차'에서 조문을 골라 이동하면 됩니다.</p>
-<h3>조문·판례 화면의 주소를 검색엔진에서 찾을 수 있나요?</h3>
-<p>개별 조문·판례 화면은 검색 결과에 따로 나오도록 제공하지 않습니다. '링크 복사' 주소로 같은 화면을 공유할 수 있습니다.</p>
+<h3>조문과 판결문 전문을 볼 수 있나요?</h3>
+<p>조문, 판결 전문, 해석례 이유는 받은 그대로 보여 줍니다. 조문 속 그림은 글로 옮긴 계산식을 표시하고, 계산식이 없으면 국가법령정보센터 원문으로 안내합니다. 국세법령정보시스템에만 전문이 있는 판례는 사건 정보와 전문을 볼 수 있는 링크를 제공합니다.</p>
+<h3>조문·판례 화면은 어떻게 공유하나요?</h3>
+<p>‘링크 복사’로 같은 화면을 공유할 수 있습니다.</p>
 <h3>검색 기록이 남나요?</h3>
-<p>서비스 운영과 과다 요청 차단을 위해 검색어, 조회한 문서 번호, 요청 시각을 남기고, 기록한 날을 기준으로 90일이 지난 뒤 처음 도는 하루 한 번의 정리 때 지웁니다. 접속 IP는 원래 값 대신 비밀값과 함께 변환한 값만 남기며, 원래 IP는 파일에 적지 않고 요청 제한을 위해 메모리에서만 잠시 씁니다. 검색창에 초점을 두면 자동완성용 법령명 사전을 받기 위해서도 운영자 서버에 접속합니다. 검색 처리에 필요한 검색어와 조회 조건은 국가법령정보센터에 전달되지만 이용자의 IP 주소는 전달하지 않습니다. 자세한 내용은 <a href="/p/blog-page_04.html">개인정보처리방침</a>에 있습니다.</p>
-<p class="lx-note">이 도구는 정보 제공 목적이며 개별 사안의 법률 자문이 아닙니다. 마지막 갱신 2026년 10월 31일.</p>
+<p>서비스 운영과 과다 요청 차단을 위해 검색어, 조회한 문서 번호, 요청 시각과 변환한 접속 IP를 기록합니다. 검색어와 조회 조건은 국가법령정보센터에 전달합니다. 보관과 처리 방식은 <a href="/p/blog-page_04.html">개인정보처리방침</a>에 있습니다.</p>
+<p class="lx-note">마지막 갱신 2026년 10월 31일.</p>
 
 </div>
 </article>
@@ -3291,7 +3291,7 @@ body .tools-sub a{padding:2px 0}
 <div class='sidebar-widget about-widget'>
 <h3 class='about-brand'>Law<span class='accent'>nomics</span></h3>
 <p class='about-tagline-kr'>법과 숫자로 지키는 내 돈</p>
-<p>가족&#183;상속, 부동산&#183;임대차, 세금&#183;재테크, 금전&#183;분쟁을 조문과 숫자로 풀어 씁니다.</p>
+
 <a class='subscribe-btn' href='https://www.threads.com/@lawnomics_kr' target='_blank'>Threads 팔로우</a>
 </div>
 <!-- Categories -->
@@ -3347,11 +3347,13 @@ body .tools-sub a{padding:2px 0}
 <div class='footer-content'>
 <h3 class='footer-brand'>Law<span class='accent'>nomics</span></h3>
 <p class='footer-tagline'>법과 숫자로 지키는 내 돈</p>
-<p class='footer-disclaimer'>본 블로그의 콘텐츠는 정보 제공 목적이며, 특정 투자를 권유하거나 법률 자문을 제공하지 않습니다. 투자 및 법률 관련 결정은 반드시 전문가와 상담하시기 바랍니다.</p>
+<p class='footer-disclaimer'>참고용 일반 정보입니다.</p>
 <div class='footer-links'>
 <a href='https://www.lawnomics.com/p/blog-page_545.html'>소개</a>
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/p/editorial-policy.html'>편집 원칙</a>
+<span class='footer-links-sep'>&#183;</span>
+<a href='https://www.lawnomics.com/p/how-we-work.html'>만드는 방식</a>
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/p/blog-page_09.html'>면책조항</a>
 <span class='footer-links-sep'>&#183;</span>
@@ -3363,6 +3365,7 @@ body .tools-sub a{padding:2px 0}
 <span class='footer-links-sep'>&#183;</span>
 <a href='https://www.lawnomics.com/feed.xml'>RSS</a>
 </div>
+<p class='footer-copyright footer-biz'>로리움 컨설팅 · 대표자 김준현 · 사업자등록번호 870-10-03142 · 서울특별시 강남구 강남대로 374, B3층 B211-4호(역삼동, 케이스퀘어) · 전화 010-5837-6894 · lawriumconsulting@gmail.com</p>
 <p class='footer-copyright'>&#169; 로리움 컨설팅 (Lawrium Consulting)</p>
 </div>
 </div>
