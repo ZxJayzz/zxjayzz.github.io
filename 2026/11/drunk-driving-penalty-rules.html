@@ -1767,8 +1767,47 @@ body .tools-sub a{padding:2px 0}
 <link href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css' rel='stylesheet'/>
 <style id='c-roles'>:root{--c-ink:#1C1210;--c-ink-bg:#1C1210;--c-ink-line:#1C1210;--c-text:#3A3330;--c-text-line:#3A3330;--c-sub:#6B5D4F;--c-sub-line:#6B5D4F;--c-hint:#6B5D4F;--c-field:#8F7F6E;--c-line-box:#D9CDBF;--c-line:#E5D9CC;--c-line-in:#F0E8DE;--c-cream:#FAF6F1;--c-head:#F3EDE6;--c-on-dark:#B8A99A;--c-on-dark-note:#9B8B7A;--c-on-dark-sep:#5A4D42;--c-focus-dark:#FAF6F1;--c-accent-text:#B94700;--c-accent-line:#B94700;--c-accent-btn:#B94700;--c-focus:#B94700;--c-accent:#D85A00;--c-focus-input:#D85A00;--c-accent-on-dark:#D85A00;--c-brand:#D85A00;--c-cool-ink:#111827;--c-cool-text:#374151;--c-cool-sub:#6B7280;--c-cool-hint:#6B7280;--c-cool-icon:#6B7280;--c-cool-line:#E5E7EB;--c-cool-card-line:#F3F4F6;--c-cool-btn-line:#9CA3AF;--c-cool-fill:#E5E7EB;--c-cool-bg:#F3F4F6;--c-cool-page:#F3F4F6}
 #cx-q::placeholder,#lw-q::placeholder{color:var(--c-hint)}</style>
-</head>
-<body>
+<!--pf--><style id='pf-css'>/* [lawnomics-tools 글 틀] 2026-11-30 */
+body.pf-post .pf-meta-check a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pf-ic{display:flex;flex:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;color:#FFFFFF}
+.pf-ic svg{width:19px;height:19px}
+.pf-k-fam{background:linear-gradient(150deg,#FF8A4C,#E4570E)}.pf-k-home{background:linear-gradient(150deg,#5B93FF,#2459E0)}.pf-k-tax{background:linear-gradient(150deg,#3CC97E,#14954A)}
+.pf-k-debt{background:linear-gradient(150deg,#A182FF,#6D3BEA)}.pf-k-law{background:linear-gradient(150deg,#FFBE3D,#D98200)}.pf-k-calc{background:linear-gradient(150deg,#2ECDBD,#0C8F84)}
+.pf-tools .pf-h{margin:0 0 4px;font-size:15px;font-weight:800;color:var(--c-ink)}
+.pf-tools ul{list-style:none!important;margin:0!important;padding:0!important}
+.pf-tools li{margin:0!important;padding:0!important;list-style:none!important}
+.pf-tools li::before{content:none!important}
+.pf-tools li+li{border-top:1px solid var(--c-line)}
+.pf-tools a{display:flex;gap:12px;align-items:flex-start;padding:12px 0;color:var(--c-ink)!important;text-decoration:none!important}
+.pf-tools b{display:block;font-size:14.5px;line-height:1.45;font-weight:800;color:var(--c-ink)}
+.pf-tools small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:12.5px;line-height:1.5;color:var(--c-sub)}
+.pf-tools a:hover b,.pf-tools a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.pf-tools-end{margin:36px 0 0;padding:18px 0 4px;border-top:1px solid var(--c-line)}
+.pf-tools-end ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.pf-tools-end li+li{border-top:0}
+body.pf-post .pf-side .category-widget,body.pf-post .pf-side #recent-posts-widget{display:none!important}
+body.pf-post .pf-side .toc-list li a{color:var(--c-sub);background:none;border-radius:0;border-left:2px solid transparent}
+body.pf-post .pf-side .toc-list li a:hover,body.pf-post .pf-side .toc-list li a.active{color:var(--c-ink);background:none;border-left-color:var(--c-ink)}
+body.pf-post .pf-side .toc-list li a.active{font-weight:700}
+@media (min-width:1025px){
+body.pf-post .pf-side{align-self:stretch}
+body.pf-post .pf-side #toc-container.active{display:block!important;position:sticky;top:88px;max-height:calc(100vh - 120px);overflow:auto}
+body.pf-post:has(#toc-container.active) .article-body details.toc{display:none}
+body.pf-post .pf-tools-end{display:none}
+}
+@media (max-width:1024px){body.pf-post .pf-side .pf-tools,body.pf-post .pf-side #toc-container{display:none!important}}
+@media (max-width:560px){.pf-tools-end ul{grid-template-columns:minmax(0,1fr)}.pf-tools-end li+li{border-top:1px solid var(--c-line)}}
+.pf-fb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:32px 0 0;padding:16px 0;border-top:1px solid var(--c-line)}
+.pf-fb [hidden]{display:none!important}
+.pf-fb .pf-fb-q,.pf-fb .pf-fb-done{margin:0!important;font-size:15px!important;line-height:1.5!important;color:var(--c-ink)!important}
+.pf-fb .pf-fb-q{font-weight:800}
+.pf-fb .pf-fb-btns{display:inline-flex;gap:8px}
+.pf-fb button{min-height:40px;min-width:64px;padding:0 16px;border:1px solid var(--c-ink);border-radius:2px;background:#FFFFFF;color:var(--c-ink);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.pf-fb button:hover,.pf-fb button:focus-visible{background:var(--c-ink);color:#FFFFFF}
+.pf-fb .pf-fb-err{margin-left:auto;font-size:14px;color:var(--c-sub)!important;text-decoration:underline!important;text-underline-offset:3px}
+.pf-fb.pf-fb-tool{margin:24px 0 0;padding:18px 24px;border:0;border-radius:22px;background:#FFFFFF}
+</style><!--/pf--></head>
+<body class='pf-post'>
 <!-- Reading Progress Bar -->
 <div id='reading-progress'></div>
 <!-- ==================== HEADER ==================== -->
@@ -1814,7 +1853,9 @@ body .tools-sub a{padding:2px 0}
 <svg fill='none' height='14' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' style='vertical-align:-2px;opacity:0.6;' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'></path><circle cx='12' cy='7' r='4'></circle></svg>
 <span>Lawnomics</span>
 </span>
-<span class='meta-item'><a class='meta-policy' href='https://www.lawnomics.com/p/editorial-policy.html'>편집 원칙</a></span>
+<span class='meta-item'><a class='meta-policy' href='https://www.lawnomics.com/p/editorial-policy.html'>편집 원칙</a></span><!--pf--><span class='meta-item pf-meta-check'><svg fill='none' height='14' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' style='vertical-align:-2px;opacity:0.6;' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'></path><path d='m9 12 2 2 4-4'></path></svg>
+<a href='#pf-refs'>법령 확인 2026. 11. 24.</a></span><span class='meta-item pf-meta-read'><svg fill='none' height='14' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' style='vertical-align:-2px;opacity:0.6;' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><circle cx='12' cy='12' r='10'></circle><polyline points='12 6 12 12 16 14'></polyline></svg>
+<span>약 7분</span></span><!--/pf-->
 </div>
 </div>
 <div class='article-body'>
@@ -2282,7 +2323,7 @@ body .tools-sub a{padding:2px 0}
 </blockquote>
 <p>제2호는 술에 취한 상태에서 운행하다 일으킨 사고를 다루며, 사고 뒤 호흡조사에 응하지 않은 경우도 포함합니다. 피해자 보상이 보험으로 처리돼도 운전자에게 지급액을 돌려줘야 할 부담이 남을 수 있습니다.</p>
 <p>다만 이 조항이 모든 보험금에 그대로 적용되지는 않습니다. 대법원은 개정 전 같은 조항에 관한 사건에서, 이 조항은 가입이 강제되는 의무보험에만 적용되고 대인배상Ⅱ처럼 의무보험 가입금액을 넘는 임의보험 부분의 사고부담금은 개별 보험계약에 따른다고 판단했습니다. 의무보험 부분도 약관의 사고부담금 조항이 이 조항과 다르게 정했다면 계약 내용에 따라 부담 여부와 범위가 정해진다고 봤습니다(대법원 2026. 6. 25. 선고 2026다200335 판결). 그래서 음주운전 사고 때 운전자가 부담하는 금액은 가입한 자동차보험 약관의 사고부담금 조항에서 확인할 수 있습니다.</p>
-<div class="references">
+<div class="references" id="pf-refs">
 <h4>참고자료</h4>
 <ul>
   <li><span class="ref-dot">·</span><a href="https://www.law.go.kr/법령/도로교통법/제148조의2">도로교통법 제44조·제80조의2·제82조·제93조·제148조의2 - 국가법령정보센터</a></li>
@@ -2298,7 +2339,7 @@ body .tools-sub a{padding:2px 0}
   <li><span class="ref-dot">·</span><a href="https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202611230179">음주운전 사고 배우 경찰 출석 보도 - 한국경제TV (2026.11.23)</a></li>
 </ul></div>
 
-<div class="related-posts"><h4>관련 글</h4><ul><li><a href="https://www.lawnomics.com/2026/11/false-accusation-crime-penalty.html">허위 신고와 무고죄, 성립 요건과 처벌 기준</a></li><li><a href="https://www.lawnomics.com/2026/11/school-violence-measures-appeal.html">학교폭력 처분 1~9호 기준과 행정심판 불복 절차</a></li></ul></div>
+<!--pf--><div class='pf-fb' data-kind='글'><p class='pf-fb-q'>이 글이 도움이 됐나요?</p><span class='pf-fb-btns'><button type='button' data-v='yes'>예</button><button type='button' data-v='no'>아니요</button></span><p class='pf-fb-done' role='status' hidden>알려 주셔서 고맙습니다.</p><a class='pf-fb-err' href='mailto:lawriumconsulting@gmail.com?subject=%5B%EC%98%A4%EB%A5%98%20%EC%95%8C%EB%A6%BC%5D%20%EC%9D%8C%EC%A3%BC%EC%9A%B4%EC%A0%84%20%EC%B2%98%EB%B2%8C%20%EA%B8%B0%EC%A4%80%2C%20%EC%82%AC%EA%B3%A0%EA%B0%80%20%EB%82%98%EB%A9%B4%20%EB%8B%AC%EB%9D%BC%EC%A7%80%EB%8A%94%20%EC%B1%85%EC%9E%84&amp;body=%EC%AA%BD%20%EC%A3%BC%EC%86%8C%3A%20https%3A//www.lawnomics.com/2026/11/drunk-driving-penalty-rules.html%0A%0A'>오류 알리기</a></div><script>(function(){var s=document.currentScript,b=s&&s.previousElementSibling;if(!b||!b.classList.contains('pf-fb'))return;b.addEventListener('click',function(e){var t=e.target.closest('button[data-v]');if(!t)return;try{if(typeof window.gtag==='function'){window.gtag('event','page_feedback',{feedback:t.getAttribute('data-v'),page_kind:b.getAttribute('data-kind')});}}catch(_){}b.querySelector('.pf-fb-btns').hidden=true;b.querySelector('.pf-fb-q').hidden=true;b.querySelector('.pf-fb-done').hidden=false;});})();</script><!--/pf--><div class="related-posts"><h4>관련 글</h4><ul><li><a href="https://www.lawnomics.com/2026/11/false-accusation-crime-penalty.html">허위 신고와 무고죄, 성립 요건과 처벌 기준</a></li><li><a href="https://www.lawnomics.com/2026/11/school-violence-measures-appeal.html">학교폭력 처분 1~9호 기준과 행정심판 불복 절차</a></li></ul></div>
 <div class="subscribe-cta"><div class="sub-text"><div class="sub-title">Threads 소식</div><div class="sub-desc">법·돈 뉴스와 시행일, 신고·납부 마감일을 전합니다.</div></div><a href="https://www.threads.com/@lawnomics_kr" class="sub-btn" target="_blank">Threads에서 보기</a></div>
 </div>
 </div>
@@ -2311,7 +2352,7 @@ body .tools-sub a{padding:2px 0}
 </div></div>
 </div>
 <!-- ==================== SIDEBAR ==================== -->
-<aside class='sidebar'>
+<aside class='sidebar pf-side'>
 <!-- About Widget -->
 <div class='sidebar-widget about-widget'>
 <h3 class='about-brand'>Law<span class='accent'>nomics</span></h3>
