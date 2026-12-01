@@ -26,10 +26,10 @@ gtag('config', 'G-YVS035JLZD');
 
 <meta content='https://www.lawnomics.com/tools/jeonse-wolse-conversion.html' property='og:url'/>
 <meta content='전월세 전환 계산기 (월세 전환율 상한)' property='og:title'/>
-<meta content='보증금을 월세로 바꿀 때 주택임대차보호법 제7조의2의 산정률(지금 연 5.00%)로 늘어나는 월세의 상한 기준액을 계산하고, 제안받은 전환율과 비교합니다.' property='og:description'/>
+<meta content='보증금을 월세로 바꿀 때 주택임대차보호법 제7조의2의 산정률(지금 연 5.25%)로 늘어나는 월세의 상한 기준액을 계산하고, 제안받은 전환율과 비교합니다.' property='og:description'/>
 <meta content='https://www.lawnomics.com/icon-512.png' property='og:image'/>
 <!-- SEO: Basic Meta (canonical, feed는 all-head-content가 자동 생성) -->
-<meta content='보증금을 월세로 바꿀 때 주택임대차보호법 제7조의2의 산정률(지금 연 5.00%)로 늘어나는 월세의 상한 기준액을 계산하고, 제안받은 전환율과 비교합니다.' name='description'/>
+<meta content='보증금을 월세로 바꿀 때 주택임대차보호법 제7조의2의 산정률(지금 연 5.25%)로 늘어나는 월세의 상한 기준액을 계산하고, 제안받은 전환율과 비교합니다.' name='description'/>
 <meta content='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' name='robots'/>
 <meta content='#1C1210' name='theme-color'/>
 <!-- SEO: Sitemap (canonical, feed는 all-head-content가 처리) -->
@@ -43,7 +43,7 @@ gtag('config', 'G-YVS035JLZD');
 <!-- SEO: Twitter Card -->
 <meta content='summary_large_image' name='twitter:card'/>
 <meta content='로노믹스 — 법과 숫자로 지키는 내 돈: 전월세 전환 계산기 (월세 전환율 상한)' name='twitter:title'/>
-<meta content='보증금을 월세로 바꿀 때 주택임대차보호법 제7조의2의 산정률(지금 연 5.00%)로 늘어나는 월세의 상한 기준액을 계산하고, 제안받은 전환율과 비교합니다.' name='twitter:description'/>
+<meta content='보증금을 월세로 바꿀 때 주택임대차보호법 제7조의2의 산정률(지금 연 5.25%)로 늘어나는 월세의 상한 기준액을 계산하고, 제안받은 전환율과 비교합니다.' name='twitter:description'/>
 <meta content='https://www.lawnomics.com/icon-512.png' name='twitter:image'/>
 <!-- SEO: Organization Schema (site-level) -->
 <script type='application/ld+json'>
@@ -2323,7 +2323,7 @@ body.pf-post .pf-tools-end{display:none}
 <div><label for="w_rent0">지금 월세 (원)</label><input id="w_rent0" inputmode="numeric" value="0" aria-describedby="w_rent0_h"><div class="lx-hint" id="w_rent0_h">없으면 0. 관리비·주차료 같은 비용은 넣지 않습니다</div></div>
 <div><label for="w_dep1">바꾼 뒤 보증금 (원)</label><input id="w_dep1" inputmode="numeric" value="100,000,000" aria-describedby="w_dep1_h"><div class="lx-hint" id="w_dep1_h">보증금을 모두 월세로 바꾸면 0</div></div>
 <div><label for="w_rent1">제안받은 월세 (원)</label><input id="w_rent1" inputmode="numeric" value="800,000" aria-describedby="w_rent1_h"><div class="lx-hint" id="w_rent1_h">바꾼 뒤 내게 될 월세 전체(관리비·주차료 제외). 비우면 상한 기준액만 계산합니다</div></div>
-<div><label for="w_base">기준금리 (연 %)</label><input id="w_base" inputmode="decimal" value="3.00" aria-describedby="w_base_h"><div class="lx-hint" id="w_base_h">현재 한국은행 기준금리는 연 3.00%입니다(2026년 8월 27일 변경, 2026년 11월 4일 확인). 다른 값을 넣어도 산식은 현재 법령 그대로입니다</div></div>
+<div><label for="w_base">기준금리 (연 %)</label><input id="w_base" inputmode="decimal" value="3.25" aria-describedby="w_base_h"><div class="lx-hint" id="w_base_h">현재 한국은행 기준금리는 연 3.25%입니다(2026년 11월 26일 변경, 2026년 12월 1일 확인). 다른 값을 넣어도 산식은 현재 법령 그대로입니다</div></div>
 </div>
 <div class="lx-result">
 <div class="lx-total" id="w_total">—</div>
@@ -2350,7 +2350,7 @@ function lxBad(vals){return vals.some(function(v){return typeof v==='number'&&is
 function lxFmtInput(el){el.addEventListener('blur',function(){var v=lxNum(el);if(v)el.value=v.toLocaleString('ko-KR')});}
 
 (function(){
-var BASE=300;var $=function(id){return document.getElementById(id)};
+var BASE=325;var $=function(id){return document.getElementById(id)};
 lxFmtInput($('w_dep0'));lxFmtInput($('w_dep1'));
 /* 월세 칸은 10자리다. 공통 lxFmtInput은 칸을 벗어날 때 12자리 기준으로 다시 검사해 11자리 입력의 오류 표시를 지우므로 쓰지 않는다(Codex 코드 1라운드) */
 ['w_rent0','w_rent1'].forEach(function(id){var el=$(id);el.addEventListener('blur',function(){var v=lxNum(el,10);if(v)el.value=v.toLocaleString('ko-KR')})});
@@ -2394,7 +2394,7 @@ function calc(){var d0=lxNum($('w_dep0')),r0=lxNum($('w_rent0'),10),d1=lxNum($('
 ['w_dep0','w_rent0','w_dep1','w_rent1','w_base'].forEach(function(id){$(id).addEventListener('input',calc)});calc();
 })();
 </script>
-<p class="lx-note">근거: 주택임대차보호법(법률 제21065호, 2026년 1월 2일 시행) 제7조의2·제10조의2, 같은 법 시행령(대통령령 제36423호, 2026년 7월 1일 시행) 제9조(국가법령정보센터, 2026년 11월 4일 확인), 한국은행 기준금리 연 3.00%(2026년 8월 27일 변경, 2026년 11월 4일 한국은행 누리집 확인). 마지막 갱신 2026년 11월 4일.</p>
+<p class="lx-note">근거: 주택임대차보호법(법률 제21065호, 2026년 1월 2일 시행) 제7조의2·제10조의2, 같은 법 시행령(대통령령 제36423호, 2026년 7월 1일 시행) 제9조(국가법령정보센터, 2026년 11월 4일 확인), 한국은행 기준금리 연 3.25%(2026년 11월 26일 변경, 2026년 12월 1일 한국은행 누리집 확인). 마지막 갱신 2026년 12월 1일.</p>
 <h2>이어서 볼 글</h2>
 <p>갱신 때 집주인이 월세 전환을 요구할 수 있는지와 이 상한이 어디서 나왔는지는 <a href="/2026/08/jeonse-to-wolse-conversion-rate.html">전세 월세 전환율 계산법, 갱신 때 거절할 수 있을까</a>에, 갱신할 때 임대료를 올릴 수 있는 폭은 <a href="/2026/08/housing-lease-renewal-dispute.html">전월세 갱신 거절과 5% 인상, 법이 정한 경계선</a>에 정리했습니다.</p>
 
