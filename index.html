@@ -1953,6 +1953,127 @@ body.page-list{background:var(--c-cool-page)}
 <link href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css' rel='stylesheet'/>
 <style id='c-roles'>:root{--c-ink:#1C1210;--c-ink-bg:#1C1210;--c-ink-line:#1C1210;--c-text:#3A3330;--c-text-line:#3A3330;--c-sub:#6B5D4F;--c-sub-line:#6B5D4F;--c-hint:#6B5D4F;--c-field:#8F7F6E;--c-line-box:#D9CDBF;--c-line:#E5D9CC;--c-line-in:#F0E8DE;--c-cream:#FAF6F1;--c-head:#F3EDE6;--c-on-dark:#B8A99A;--c-on-dark-note:#9B8B7A;--c-on-dark-sep:#5A4D42;--c-focus-dark:#FAF6F1;--c-accent-text:#B94700;--c-accent-line:#B94700;--c-accent-btn:#B94700;--c-focus:#B94700;--c-accent:#D85A00;--c-focus-input:#D85A00;--c-accent-on-dark:#D85A00;--c-brand:#D85A00;--c-cool-ink:#111827;--c-cool-text:#374151;--c-cool-sub:#6B7280;--c-cool-hint:#6B7280;--c-cool-icon:#6B7280;--c-cool-line:#E5E7EB;--c-cool-card-line:#F3F4F6;--c-cool-btn-line:#9CA3AF;--c-cool-fill:#E5E7EB;--c-cool-bg:#F3F4F6;--c-cool-page:#F3F4F6}
 #cx-q::placeholder,#lw-q::placeholder{color:var(--c-hint)}</style>
+<style id='tidy-css'>
+/* [lawnomics-tools 디자인 정리] 2026-12-01 강조색은 로고 주황 하나, 회색은 차가운 회색 하나, 상자는 흰 카드 하나 */
+:root{--t-accent:#D85A00;--t-accent-text:#B94700;--t-tint:#FFF3EA;--t-tint-line:#F6D3BA;--t-ink:#111827;--t-text:#374151;--t-sub:#6B7280;--t-line:#E8E9EC;--t-page:#F6F7F8;
+--c-ink:#111827;--c-ink-line:#111827;--c-text:#374151;--c-text-line:#374151;--c-sub:#5B6370;--c-sub-line:#5B6370;--c-hint:#5B6370;--c-line-box:#D1D5DB;--c-line:#E5E7EB;--c-line-in:#F3F4F6;--c-cream:#F6F7F8;--c-head:#F3F4F6}
+.nav-categories>li>a{color:var(--t-text)!important;font-weight:600!important}
+.nav-categories .nav-sub{margin:0;padding:0;list-style:none}
+@media (min-width:1024px){
+.hdr-lawsearch{display:none!important}
+.nav-categories .nav-more{position:relative}
+.nav-categories .nav-more>a::after{content:' \25BE';font-size:11px;color:var(--t-sub)}
+.nav-categories .nav-sub{display:none;position:absolute;right:0;top:100%;min-width:160px;padding:8px;background:#FFFFFF;border:1px solid var(--t-line);border-radius:12px;box-shadow:0 8px 24px rgba(17,24,39,.08);z-index:30}
+.nav-categories .nav-more:hover .nav-sub,.nav-categories .nav-more:focus-within .nav-sub{display:block}
+}
+@media (max-width:1023px){
+.nav-categories .nav-sub{display:block;padding:0 0 4px 16px}
+.nav-categories .nav-sub a{font-weight:500!important;color:var(--t-sub)!important}
+}
+.hx-ic,.pf-ic{background:var(--t-tint)!important;color:var(--t-accent)!important;box-shadow:none!important}
+
+/* 홈과 글 목록(전체 글·분류·쪽 넘김): 회색 꼬리표 하나, 테두리 카드, PC는 작은 사진 목록 */
+body.page-list{background:var(--t-page)!important}
+body.page-list .hx-chip{background:#F1F2F4!important;color:#4B5563!important}
+body.page-list .hx-lead,body.page-list .hx-card{box-shadow:none!important}
+body.page-list .hx-sec-h a,body.page-list .hx-more{color:var(--t-accent-text)!important}
+body.page-home .hdr-lawsearch{display:none!important}
+body.page-home .hx-hero{background:#FFFFFF!important;border-bottom:1px solid var(--t-line)!important}
+body.page-home .hx-hero .hx-in{padding-bottom:40px!important}
+body.page-home .hx-search{box-shadow:0 0 0 1px #DADCE0,0 4px 14px rgba(17,24,39,.06)!important}
+body.page-home .site-h1 .h1-brand{display:block!important;margin:0 0 10px!important;font-size:15px!important;line-height:1.4!important;font-weight:700!important;color:var(--t-accent-text)!important;letter-spacing:0!important}
+body.page-home .site-h1 .h1-tag{display:block!important;font-size:44px!important;line-height:1.25!important;font-weight:800!important;color:var(--t-ink)!important;letter-spacing:-.03em!important}
+body.page-home .hx-desc{color:var(--t-sub)!important;font-size:16px!important}
+body.page-home .hx-panel{margin-top:28px!important;box-shadow:none!important;border:1px solid var(--t-line)!important;border-radius:16px!important}
+body.page-home .hx-quick a{color:var(--t-text)!important;font-weight:600!important}
+body.page-home .hx-sec-h h2{font-size:22px!important;color:var(--t-ink)!important}
+body.page-home .hx-news-go{color:var(--t-accent-text)!important}
+body.page-home .hx-news-box{box-shadow:none!important;border:1px solid var(--t-line)!important;border-radius:16px!important}
+body.page-home .hx-news-date a,body.page-home .hx-news-date time{color:var(--t-accent-text)!important}
+body.page-home .hx-tool{background:#FFFFFF!important;border:1px solid var(--t-line)!important;border-radius:16px!important;min-height:0!important;box-shadow:none!important}
+body.page-home .hx-tool h3{font-size:17px!important}
+body.page-home .hx-tool .go{color:var(--t-accent-text)!important}
+body.page-home .hx-pontis{background:#FFFFFF!important;color:var(--t-ink)!important;border:1px solid var(--t-line)!important;border-radius:16px!important}
+body.page-home .hx-pontis .k{color:var(--t-accent-text)!important}
+body.page-home .hx-pontis h2{color:var(--t-ink)!important;font-size:22px!important}
+body.page-home .hx-pontis .d{color:var(--t-sub)!important}
+body.page-home .hx-pontis .g a{color:var(--t-accent-text)!important}
+body.page-home .hx-pontis>a{background:#FFFFFF!important;color:var(--t-accent-text)!important;box-shadow:inset 0 0 0 1px var(--t-accent-text)!important}
+@media (min-width:769px){
+body.page-home .hx-hero .hx-in{text-align:center}
+body.page-home .hx-desc{margin-left:auto!important;margin-right:auto!important}
+body.page-home .hx-tabs{justify-content:center}
+body.page-home .hx-search{margin:0 auto!important;text-align:left}
+body.page-list .hx-lead{grid-template-columns:340px minmax(0,1fr)!important;border:1px solid var(--t-line)!important;border-radius:16px!important;overflow:hidden}
+body.page-list .hx-lead img{min-height:0!important;height:230px!important;border-radius:0!important}
+body.page-list .hx-lead h3{font-size:22px!important}
+body.page-list .hx-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 32px!important;margin-top:8px!important}
+body.page-list .hx-card{flex-direction:row!important;align-items:center!important;gap:16px!important;padding:16px 0!important;border-radius:0!important;background:transparent!important;border-bottom:1px solid var(--t-line)!important}
+body.page-list .hx-card img{width:104px!important;height:72px!important;aspect-ratio:auto!important;flex:none!important;border-radius:10px!important}
+body.page-list .hx-card .tx{padding:0!important}
+body.page-list .hx-card h3{font-size:16px!important;margin:4px 0 0!important}
+}
+@media (max-width:768px){
+body.page-home .hx-hero .hx-in{padding-bottom:24px!important}
+body.page-home .site-h1 .h1-tag{font-size:27px!important}
+body.page-home .site-h1 .h1-brand{font-size:14px!important}
+body.page-home .hx-desc{font-size:15px!important}
+body.page-home .hx-sec-h h2,body.page-home .hx-pontis h2{font-size:21px!important}
+body.page-home .hx-panel{margin-top:16px!important}
+body.page-list .hx-grid{border:1px solid var(--t-line)!important;border-radius:16px!important}
+body.page-list .hx-lead{border:1px solid var(--t-line)!important;border-radius:16px!important;overflow:hidden}
+}
+
+/* 도구 쪽(계산기 모음·계산기·양식·시작 쪽·컨설팅·뉴스 등 body.svc): 흰 머리 띠, 겹침 없앰, 흰 카드 하나, 단추는 주황 하나 */
+body.svc{background:var(--t-page)!important}
+body.svc .svc-hero{background:#FFFFFF!important;border-bottom:1px solid var(--t-line)}
+body.svc .svc-hero .in{padding-bottom:36px!important}
+body.svc .svc-lift,body.svc .news-day{margin-top:28px!important}
+body.svc .svc-hero h1{font-size:32px!important;color:var(--t-ink)!important}
+body.svc .svc-hero .d{color:var(--t-sub)!important;font-size:16px!important}
+body.svc .svc-chips a,body.svc .svc-chips span{background:#FFFFFF!important;color:var(--t-text)!important;box-shadow:inset 0 0 0 1px var(--t-line)!important}
+body.svc .svc-chips a.on,body.svc .svc-chips a:hover{background:var(--t-tint)!important;color:var(--t-accent-text)!important;box-shadow:inset 0 0 0 1px var(--t-tint-line)!important}
+body.svc .svc-chips .n{background:var(--t-tint)!important}
+body.svc .svc-sec>h2,body.svc .calc-others h2,body.svc .article-body>h2,body.svc .article-body .lx-calc>h2{font-size:22px!important;color:var(--t-ink)!important}
+body.svc :is(.calc2 li,.wideb,.svc-card,.svc-wide,.svc-panel,.calc-others li){background:#FFFFFF!important;border:1px solid var(--t-line)!important;border-radius:16px!important;box-shadow:none!important}
+body.svc .calc2 li:hover,body.svc .svc-card:hover{box-shadow:inset 0 0 0 1px var(--t-accent-text)!important;transform:none!important}
+body.svc .wideb h3,body.svc .svc-wide h3{font-size:18px!important}
+body.svc .svc-btn{background:var(--t-accent-text)!important;color:#FFFFFF!important;box-shadow:none!important}
+body.svc .svc-btn.ghost,body.svc .svc-btn.line{background:#FFFFFF!important;color:var(--t-ink)!important;box-shadow:inset 0 0 0 1px #D1D5DB!important}
+body.svc .svc-band{background:#FFFFFF!important;color:var(--t-ink)!important;border:1px solid var(--t-line);border-radius:16px!important}
+body.svc .svc-band .k{color:var(--t-accent-text)!important}
+body.svc .svc-band h2{color:var(--t-ink)!important;font-size:22px!important}
+body.svc .svc-band p{color:var(--t-text)!important}
+body.svc .svc-band a:not(.svc-btn){color:var(--t-accent-text)!important}
+body.svc .svc-band .svc-btn.org,body.svc .svc-band .svc-btn:not(.ghost):not(.line){background:#FFFFFF!important;color:var(--t-accent-text)!important;box-shadow:inset 0 0 0 1px var(--t-accent-text)!important}
+body.svc-calc{--cc-ink:#B94700!important;--cc-tint:#FFF3EA!important;--cc-line:#F6D3BA!important;--cc-ring:rgba(216,90,0,.20)!important}
+body.svc-calc .calc-hero .in{padding-bottom:36px!important}
+body.svc-calc article.article-wrap .article-body{margin:28px 0 0!important;border:1px solid var(--t-line);border-radius:16px!important}
+body.svc-calc .nt-acts button:not(.ghost){background:var(--t-accent-text)!important;border-color:var(--t-accent-text)!important;color:#FFFFFF!important}
+body.svc-calc .nt-acts button.ghost{border-color:#D1D5DB!important;color:var(--t-ink)!important}
+@media (max-width:768px){
+body.svc .svc-hero h1{font-size:24px!important}
+body.svc .svc-hero .d{font-size:15px!important}
+body.svc .svc-sec>h2,body.svc .calc-others h2,body.svc .article-body>h2,body.svc .article-body .lx-calc>h2,body.svc .svc-band h2{font-size:20px!important}
+body.svc .svc-lift,body.svc .news-day{margin-top:16px!important}
+body.svc .svc-hero .in{padding-bottom:24px!important}
+}
+@media (max-width:640px){
+body.svc-calc .calc-hero .in{padding:18px 18px 24px!important}
+body.svc-calc article.article-wrap .article-body{margin-top:16px!important}
+}
+
+/* 글: 첫 사진 낮게(파일은 그대로), 표 머리 회색, 단추 주황. 즉답 상자 바탕은 역할 색(--c-cream)으로 회색이 되고, 조문 인용(blockquote)의 차콜 선은 그대로 */
+body.pf-post .econlaw-post .post-header-image img{aspect-ratio:21/9!important}
+body.pf-post .econlaw-post thead,body.pf-post .econlaw-post th{background:#F3F4F6!important;color:var(--t-ink)!important}
+body.pf-post .econlaw-post tbody tr:nth-child(even){background:transparent!important}
+body.pf-post .econlaw-post h2{font-size:22px!important}
+body.pf-post :is(.sub-btn,.subscribe-btn,.search-btn){background:var(--t-accent-text)!important;color:#FFFFFF!important}
+body.pf-post #reading-progress{background:var(--t-accent)!important}
+@media (max-width:768px){
+body.pf-post .econlaw-post h2{font-size:20px!important}
+}
+</style>
 </head>
 <body class='page-list page-home'>
 <!-- Reading Progress Bar -->
@@ -1972,12 +2093,8 @@ body.page-list{background:var(--c-cool-page)}
 <a class='hdr-lawsearch' href='/tools/law-search.html#from=hdr'>법령·판례 검색</a>
 <button class='mobile-menu-btn' aria-label='메뉴' aria-controls='site-menu' aria-expanded='false' onclick='this.setAttribute("aria-expanded", document.getElementById("site-menu").classList.toggle("open"))'>&#9776;</button>
 <ul class='nav-categories' id='site-menu'>
-<li><a href='/tools/'>계산기·양식</a></li><li><a href='/tools/company.html'>회사·사업자 조회</a></li><li><a href='/news/'>뉴스</a></li>
-<li><a href='https://www.lawnomics.com/search/label/가족·상속/'>가족&#183;상속</a></li>
-<li><a href='https://www.lawnomics.com/search/label/부동산·임대차/'>부동산&#183;임대차</a></li>
-<li><a href='https://www.lawnomics.com/search/label/세금·재테크/'>세금&#183;재테크</a></li>
-<li><a href='https://www.lawnomics.com/search/label/금전·분쟁/'>금전&#183;분쟁</a></li>
-<li><a href='https://www.lawnomics.com/search/label/경제·정책/'>경제&#183;정책</a></li>
+<li><a href='/tools/'>계산기·양식</a></li><li><a href='/tools/law-search.html#from=menu'>법령·판례</a></li><li><a href='/tools/company.html'>회사·사업자 조회</a></li><li><a href='/news/'>뉴스</a></li>
+<li class='nav-more'><a href='/search/'>글</a><ul class='nav-sub'><li><a href='https://www.lawnomics.com/search/label/가족·상속/'>가족&#183;상속</a></li><li><a href='https://www.lawnomics.com/search/label/부동산·임대차/'>부동산&#183;임대차</a></li><li><a href='https://www.lawnomics.com/search/label/세금·재테크/'>세금&#183;재테크</a></li><li><a href='https://www.lawnomics.com/search/label/금전·분쟁/'>금전&#183;분쟁</a></li><li><a href='https://www.lawnomics.com/search/label/경제·정책/'>경제&#183;정책</a></li></ul></li>
 </ul>
 </div>
 </div>
