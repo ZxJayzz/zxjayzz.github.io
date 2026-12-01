@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "로노믹스",
+  "short_name": "로노믹스",
+  "description": "증여세·상속세·전월세 전환·소송비용 계산기와 차용증·내용증명·법원 서류 양식, 법령·판례 검색",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/tools/?utm_source=app&utm_medium=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1C1210",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
