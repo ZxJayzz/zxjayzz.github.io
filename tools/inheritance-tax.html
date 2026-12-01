@@ -2647,7 +2647,7 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
 <div class="lx-result">
 <div class="lx-total" id="i_total">—</div>
 <table class="lx-break" id="i_table"></table>
-<p class="lx-hint" id="i_foot"></p>
+<ul class="lx-foot" id="i_foot"></ul>
 <p class="lx-sr" id="i_status" role="status" aria-live="polite"></p>
 </div>
 <ul class="lx-src">
@@ -2753,7 +2753,8 @@ function SG(c,n,filed){return ({GUNK:n+'에게 준 증여에 세금이 있었지
  GLOW:'과세표준이 50만원 미만이라 세금이 없었다면 그때 과세표준은 1원 이상 50만원 미만입니다('+n+'에게 준 증여).',
  GFLOW:'그때 과세표준이 50만원 미만이었다면 ‘과세표준이 50만원 미만이라 세금이 없었습니다’를 고릅니다('+n+'에게 준 증여).',
  GTX0:'산출세액이 있었다면 그 금액을 적어 주세요('+n+'에게 준 증여).'})[c]}
-var FOOT='기한 안에 신고하고 납부하는 경우의 모의계산 결과이며, 가산세는 계산하지 않습니다. 2026년 11월 30일 현재 시행 중인 상속세 및 증여세법(2026. 1. 2. 시행)과 같은 법 시행령(2026. 10. 1. 시행)을 적용했고, 입력한 금액을 상속개시일 현재 시가로 보고 계산했습니다(제60조).';
+var FOOT=['기한 안에 신고하고 납부하는 경우의 모의계산 결과이며, 가산세는 계산하지 않습니다.','2026년 11월 30일 현재 시행 중인 상속세 및 증여세법(2026. 1. 2. 시행)과 같은 법 시행령(2026. 10. 1. 시행)을 적용했고, 입력한 금액을 상속개시일 현재 시가로 보고 계산했습니다(제60조).'];
+/* [lawnomics-tools 계산기 결과 칸 손질 2] 끝수 안내는 결과 아래 안내 상자의 첫 항목에 한 번만 쓴다. 과세표준의 1원 끝수와 납부할 세액의 10원 끝수(법정)까지 적어야 해 공통 문장(lxRound) 대신 이 문장을 쓴다 */
 var ROUND='과세표준은 1원 미만을 버리고(국고금 관리법 제47조 제2항), 그 밖의 중간 금액은 원 미만을 버려 표시해 표의 금액을 더한 값과 최종 세액이 다를 수 있습니다. 납부할 세액은 10원 미만을 버렸습니다(같은 조 제1항).';
 function calc(){
  var sp=$('i_sp').value==='yes',nk=+$('i_nk').value,np=nk?0:+$('i_np').value,i,k;
@@ -2880,7 +2881,7 @@ function calc(){
  if(credSkip)L.push('과세가액이 5억원 이하라 10년 안 증여의 증여세는 상속세에서 빼지 않습니다(제28조 제1항 단서).');
  warn.forEach(function(x){L.push(x)});
  L.forEach(function(x){h+=line(x)});
- $('i_total').innerHTML=tot;$('i_table').innerHTML=h;$('i_foot').textContent=FOOT+' '+ROUND;say(sm);
+ $('i_total').innerHTML=tot;$('i_table').innerHTML=h;lxFoot('i_foot',[ROUND].concat(FOOT));say(sm);
 }
 var ids=['i_re','i_fin','i_pub','i_dfi','i_dot','i_fun','i_bong','i_appr','i_spa','i_hv','i_hd','i_cm','i_date'];for(var ii=1;ii<=9;ii++)ids.push('i_k'+ii);
 HEIRS.forEach(function(h){ids.push('i_ga_'+h[0],'i_gt_'+h[0],'i_gx_'+h[0])});

@@ -2493,7 +2493,7 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
 <div class="lx-result">
 <div class="lx-total" id="g_total">—</div>
 <!--cx--><div class='cx-bars' id='g_bars' aria-hidden='true' hidden></div><!--/cx--><table class="lx-break" id="g_table"></table>
-<p class="lx-hint" id="g_foot"></p>
+<ul class="lx-foot" id="g_foot"></ul>
 <p class="lx-sr" id="g_status" role="status" aria-live="polite"></p>
 </div><!--cx--><div class='cx-share'><button type='button' id='g_share'>결과 링크 보내기</button><span id='g_share_msg' role='status'></span></div><!--/cx-->
 <ul class="lx-src">
@@ -2574,8 +2574,8 @@ var S_ONE='그때 과세표준이 입력한 증여 전부를 한 번에 계산�
 var S_BAD='10년 안 같은 사람의 증여에 쓴 공제(그때 받은 증여 − 그때 과세표준)가 지금 남은 공제 한도보다 커서 계산하지 않습니다. 공제 내역이 맞는지 확인해 주세요.';
 var S_DIFF='10년 안 같은 사람의 증여에서 그때 받은 공제(그때 받은 증여 − 그때 과세표준)가 지금 기준으로 그 증여에 돌아가는 공제와 다릅니다. 이 계산기는 그때 신고서의 과세표준과 산출세액을 그대로 쓸 수 있는 경우만 계산합니다.';
 var S_NEG='납부세액공제가 산출세액보다 커져 계산하지 않습니다(제58조 제2항).';
-var FOOT='이 입력으로 계산한 모의 결과입니다. 기한 안에 신고하고 납부하는 경우의 세액이며, 납부지연가산세는 계산하지 않습니다. 2026년 11월 12일 현재 시행 중인 상속세 및 증여세법(2026. 1. 2. 시행)과 같은 법 시행령(2026. 10. 1. 시행)을 적용했고, 지원 기간(2026년 1월 2일부터 12월 31일까지)의 증여에는 이 계산에 쓰는 조문이 같습니다. 생활비·교육비 비과세(제46조 제5호)에 해당하는지는 판단하지 않고 입력한 금액 전부로 계산했습니다.';
-/* 끝수 안내는 결과 아래 한 줄에 한 번만 쓴다(결과 머리·표 줄에는 쓰지 않는다). 사이트 공통 문구가 정해지면 이 상수만 바꾼다 */
+var FOOT=['이 입력으로 계산한 모의 결과입니다. 기한 안에 신고하고 납부하는 경우의 세액이며, 납부지연가산세는 계산하지 않습니다.','2026년 11월 12일 현재 시행 중인 상속세 및 증여세법(2026. 1. 2. 시행)과 같은 법 시행령(2026. 10. 1. 시행)을 적용했고, 지원 기간(2026년 1월 2일부터 12월 31일까지)의 증여에는 이 계산에 쓰는 조문이 같습니다.','생활비·교육비 비과세(제46조 제5호)에 해당하는지는 판단하지 않고 입력한 금액 전부로 계산했습니다.'];
+/* [lawnomics-tools 계산기 결과 칸 손질 2] 끝수 안내는 결과 아래 안내 상자의 첫 항목에 한 번만 쓴다(결과 머리·표 줄에는 쓰지 않는다). 납부할 세액의 10원 끝수(법정)까지 적어야 해 공통 문장(lxRound) 대신 이 문장을 쓴다 */
 var ROUND='중간 금액은 원 미만을 버리고 표시해, 표의 금액을 더한 값과 최종 세액이 다를 수 있습니다. 납부할 세액은 10원 미만을 버렸습니다(국고금 관리법 제47조 제1항).';
 function calc(){
  var rel=$('g_rel').value,asc=rel==='asc',step=rel==='step',par=asc||step,minor=par&&$('g_minor').checked;
@@ -2658,7 +2658,7 @@ function calc(){
  if(hasP&&!G10)L.push('10년 안 같은 사람의 증여는 1천만원 미만이라 과세가액에 더하지 않았습니다(제47조 제2항).'+(b>Z?' 그 증여에 쓴 공제 '+won(b)+'은 이번 공제 한도에서 뺐습니다(제53조).':''));
  if(G10&&pt==='filed'){var e0=qfl(tax(tp).s);if(e0!==sp)L.push('그때 산출세액으로 적은 금액이 그때 과세표준에 지금 세율을 적용한 금액('+won(e0)+')과 다릅니다. 납부한 금액이 아니라 신고서의 산출세액을 적었는지 확인해 주세요.')}
  L.forEach(function(x){h+=line(x)});
- $('g_total').innerHTML=tot;$('g_table').innerHTML=h;$('g_foot').textContent=FOOT+' '+ROUND;say(sm);
+ $('g_total').innerHTML=tot;$('g_table').innerHTML=h;lxFoot('g_foot',[ROUND].concat(FOOT));say(sm);
 }
 ['g_amt','g_prior','g_used','g_marused','g_ptb','g_pts','g_date'].forEach(function(id){$(id).addEventListener('input',calc)});
 ['g_res','g_rel','g_gc','g_ptax','g_pcash','g_pone','g_minor','g_gcdead','g_mar','g_same','g_date'].forEach(function(id){$(id).addEventListener('change',calc)});
