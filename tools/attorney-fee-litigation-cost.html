@@ -2297,6 +2297,13 @@ body.pf-post .pf-tools-end{display:none}
 .lx-calc table.lx-break tr.sum td{font-weight:800;border-top:2px solid var(--c-line);border-bottom:0}
 .lx-calc .lx-src{font-size:13px;color:var(--c-sub);margin:14px 0 0;line-height:1.7}
 .lx-calc .lx-src li{margin:2px 0}
+/* [lawnomics-tools 계산기 결과 칸 손질] 2026-12-01 결과 아래 안내 상자(.lx-foot): 짧은 항목, 첫 항목은 반올림 문장. 색 디자인 쪽은 그 옷의 옅은 회색 상자와 같게 */
+.lx-calc .lx-foot{margin:14px 0 0;padding:12px 14px 12px 32px;border-radius:8px;background:#F7F5F1;font-size:14px;line-height:1.8;color:var(--c-cool-text)}
+.lx-calc .lx-foot li{margin:3px 0}
+.lx-calc .lx-foot:empty{display:none}
+.svc-calc .article-body .lx-calc .lx-foot{margin:18px 0 0;padding:14px 18px 14px 36px;background:#F9FAFB;border-radius:10px;font-size:14.5px;line-height:1.75;color:var(--c-cool-text)}
+.svc-calc .article-body .lx-calc .lx-foot li{margin:0 0 6px}
+.svc-calc .article-body .lx-calc .lx-foot li:last-child{margin-bottom:0}
 .lx-note{font-size:14px;color:var(--c-sub);border-top:1px solid var(--c-line);padding-top:14px;margin-top:8px;line-height:1.7}
 .lx-note a,.lx-calc .lx-src a,.article-body p a{text-decoration:underline;text-underline-offset:2px}
 @media print{.lx-break tr{break-inside:avoid}}
@@ -2326,7 +2333,7 @@ body.pf-post .pf-tools-end{display:none}
 <div class="lx-result">
 <div class="lx-total" id="f_total">—</div>
 <table class="lx-break" id="f_table"></table>
-<p class="lx-hint" id="f_foot"></p>
+<ul class="lx-foot" id="f_foot"></ul>
 <p class="lx-sr" id="f_status" role="status" aria-live="polite"></p>
 </div>
 <ul class="lx-src">
@@ -2340,6 +2347,9 @@ body.pf-post .pf-tools-end{display:none}
 <script>
 
 function lxWon(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+/* [lawnomics-tools 계산기 결과 칸 손질] 안내 상자(빈 항목은 건너뜀)와 반올림 문장 */
+var lxRound='금액은 1원 미만을 버리고 표시했습니다.';
+function lxFoot(id,items){var el=document.getElementById(id);el.textContent='';items.forEach(function(t){if(t){var li=document.createElement('li');li.textContent=t;el.appendChild(li)}})}
 /* 입력 검사(2026-10-24 검수): 숫자와 쉼표·공백만 받는다. 비었으면 null, 그 밖의 글자(음수 기호·소수점·e 표기 등)가 섞이면 NaN을 돌려주고 칸을 붉게 표시한다.
    전에는 숫자 아닌 글자를 지워 버려 '-1000'이 1,000으로, '1e6'이 16으로 계산됐다. 자릿수 상한은 금액 12자리(9,999억원)·사람과 부동산 수 4자리(d=4):
    그보다 크면 자바스크립트 정수 정밀도(2^53)를 넘어 곱셈이 틀릴 수 있다(Codex 2차 지적, 당사자 수 15자리에서 송달료가 3,024원 적게 나옴). */
@@ -2361,17 +2371,17 @@ function line(t){return '<tr><td colspan="2">'+t+'</td></tr>'}
 var ST;function say(t){clearTimeout(ST);ST=setTimeout(function(){$('f_status').textContent=t},500)}
 /* 오류는 곧바로 알리고(지난 정상 결과가 0.5초 동안 남지 않게, Codex 코드 1라운드), 정상 결과만 0.5초 뒤에 알린다 */
 function fail(msg){$('f_total').textContent='—';$('f_table').innerHTML=msg?line(msg):'';$('f_foot').textContent='';clearTimeout(ST);$('f_status').textContent=msg||''}
-var FOOT='이 심급의 기본 산정 결과입니다. 약정에 따라 지급했거나 지급할 보수액의 범위에서 산입되며, 상대방이 부담할 금액은 소송비용 부담 재판과 소송비용액 확정결정으로 정해집니다. 법원은 감액할 수 있고, 제3조의 금액이 현저히 부당하게 낮으면 신청에 따라 증액할 수도 있습니다. 실제로 받게 됨을 보장하지 않습니다.';
+var FOOT=['이 심급의 기본 산정 결과입니다. 약정에 따라 지급했거나 지급할 보수액의 범위에서 산입되며, 상대방이 부담할 금액은 소송비용 부담 재판과 소송비용액 확정결정으로 정해집니다.','법원은 감액할 수 있고, 제3조의 금액이 현저히 부당하게 낮으면 신청에 따라 증액할 수도 있습니다. 실제로 받게 됨을 보장하지 않습니다.'];
 function calc(){var S=lxNum($('f_val')),P=lxNum($('f_fee')),E=$('f_end').value;
  if(lxBad([S,P])){fail('숫자만 적어 주세요(쉼표는 괜찮습니다). 금액은 원 단위 정수 12자리까지 받습니다.');return}
  if(S===null){fail('소송목적의 값을 적어 주세요.');return}
  if(S===0){fail('소송목적의 값은 1원 이상이어야 계산합니다.');return}
  var i=band(S),b=B[i],m=b[2]*1000+(S-b[1])*b[3],full=m*2,half=m,cap=P===null?null:P*2000;
  var FU=won(cap===null?full:Math.min(full,cap)),HA=won(cap===null?half:Math.min(half,cap)),A=won(full),H=won(half);
- var tail=' · 원 단위 표시를 위해 원 미만 버림',s;
- if(E==='full'){$('f_total').innerHTML=lxWon(FU)+'<small>이 심급의 기준액'+tail+'</small>';s='이 심급의 기준액은 '+lxWon(FU)+'입니다.'}
- else if(E==='half'){$('f_total').innerHTML=lxWon(HA)+'<small>이 심급의 기준액(규칙 제5조, 2분의 1)'+tail+'</small>';s='규칙 제5조에 해당하면 이 심급의 기준액은 '+lxWon(HA)+'입니다.'}
- else{$('f_total').innerHTML=lxWon(FU)+'<small>보통의 경우 · 규칙 제5조에 해당하면 '+lxWon(HA)+tail+'</small>';s='보통의 경우 '+lxWon(FU)+', 규칙 제5조에 해당하면 '+lxWon(HA)+'입니다.'}
+ var s;
+ if(E==='full'){$('f_total').innerHTML=lxWon(FU)+'<small>이 심급의 기준액</small>';s='이 심급의 기준액은 '+lxWon(FU)+'입니다.'}
+ else if(E==='half'){$('f_total').innerHTML=lxWon(HA)+'<small>이 심급의 기준액(규칙 제5조, 2분의 1)</small>';s='규칙 제5조에 해당하면 이 심급의 기준액은 '+lxWon(HA)+'입니다.'}
+ else{$('f_total').innerHTML=lxWon(FU)+'<small>보통의 경우 · 규칙 제5조에 해당하면 '+lxWon(HA)+'</small>';s='보통의 경우 '+lxWon(FU)+', 규칙 제5조에 해당하면 '+lxWon(HA)+'입니다.'}
  var h=row('소송목적의 값','',lxWon(S))+row('별표 기준액','구간 '+b[4]+' · '+b[5],lxWon(A),P===null&&E==='full'?'sum':'');
  if(E!=='full')h+=row('규칙 제5조에 해당할 때','별표 기준액의 2분의 1',lxWon(H),P===null&&E==='half'?'sum':'');
  if(P!==null){h+=row('약정 보수','이 심급에서 지급했거나 지급할 보수',lxWon(P));
@@ -2379,7 +2389,7 @@ function calc(){var S=lxNum($('f_val')),P=lxNum($('f_fee')),E=$('f_end').value;
   if(E!=='full')h+=row('규칙 제5조에 해당할 때 산입 기준액','2분의 1 금액과 약정 보수 중 적은 금액',lxWon(HA),'sum');
   s+=' 약정 보수 '+lxWon(P)+'과 비교한 금액입니다.'}
  $('f_table').innerHTML=h;
- $('f_foot').textContent=(P===null?'약정 보수를 넣지 않아 별표 기준액만 계산했습니다. 약정 보수가 이보다 적으면 그 금액까지만 들어갑니다. ':'')+FOOT;
+ lxFoot('f_foot',[lxRound,P===null?'약정 보수를 넣지 않아 별표 기준액만 계산했습니다. 약정 보수가 이보다 적으면 그 금액까지만 들어갑니다.':''].concat(FOOT));
  say(s);
 }
 ['f_val','f_fee'].forEach(function(id){$(id).addEventListener('input',calc)});$('f_end').addEventListener('change',calc);calc();

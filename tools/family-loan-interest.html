@@ -2297,6 +2297,13 @@ body.pf-post .pf-tools-end{display:none}
 .lx-calc table.lx-break tr.sum td{font-weight:800;border-top:2px solid var(--c-line);border-bottom:0}
 .lx-calc .lx-src{font-size:13px;color:var(--c-sub);margin:14px 0 0;line-height:1.7}
 .lx-calc .lx-src li{margin:2px 0}
+/* [lawnomics-tools 계산기 결과 칸 손질] 2026-12-01 결과 아래 안내 상자(.lx-foot): 짧은 항목, 첫 항목은 반올림 문장. 색 디자인 쪽은 그 옷의 옅은 회색 상자와 같게 */
+.lx-calc .lx-foot{margin:14px 0 0;padding:12px 14px 12px 32px;border-radius:8px;background:#F7F5F1;font-size:14px;line-height:1.8;color:var(--c-cool-text)}
+.lx-calc .lx-foot li{margin:3px 0}
+.lx-calc .lx-foot:empty{display:none}
+.svc-calc .article-body .lx-calc .lx-foot{margin:18px 0 0;padding:14px 18px 14px 36px;background:#F9FAFB;border-radius:10px;font-size:14.5px;line-height:1.75;color:var(--c-cool-text)}
+.svc-calc .article-body .lx-calc .lx-foot li{margin:0 0 6px}
+.svc-calc .article-body .lx-calc .lx-foot li:last-child{margin-bottom:0}
 .lx-note{font-size:14px;color:var(--c-sub);border-top:1px solid var(--c-line);padding-top:14px;margin-top:8px;line-height:1.7}
 .lx-note a,.lx-calc .lx-src a,.article-body p a{text-decoration:underline;text-underline-offset:2px}
 @media print{.lx-break tr{break-inside:avoid}}
@@ -2326,7 +2333,7 @@ body.pf-post .pf-tools-end{display:none}
 <div class="lx-result">
 <div class="lx-total" id="l_total">—</div>
 <!--cx--><div class='cx-bars' id='l_bars' aria-hidden='true' hidden></div><!--/cx--><table class="lx-break" id="l_table"></table>
-<p class="lx-hint" id="l_foot"></p>
+<ul class="lx-foot" id="l_foot"></ul>
 <p class="lx-sr" id="l_status" role="status" aria-live="polite"></p>
 </div><!--cx--><div class='cx-share'><button type='button' id='l_share'>결과 링크 보내기</button><span id='l_share_msg' role='status'></span></div><!--/cx-->
 <p class="lx-hint"><a id="l_note" href="/tools/family-loan-agreement.html">이 금액과 이자율로 차용증 만들기</a></p>
@@ -2342,6 +2349,9 @@ body.pf-post .pf-tools-end{display:none}
 <script>
 
 function lxWon(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+/* [lawnomics-tools 계산기 결과 칸 손질] 안내 상자(빈 항목은 건너뜀)와 반올림 문장 */
+var lxRound='금액은 1원 미만을 버리고 표시했습니다.';
+function lxFoot(id,items){var el=document.getElementById(id);el.textContent='';items.forEach(function(t){if(t){var li=document.createElement('li');li.textContent=t;el.appendChild(li)}})}
 /* 입력 검사(2026-10-24 검수): 숫자와 쉼표·공백만 받는다. 비었으면 null, 그 밖의 글자(음수 기호·소수점·e 표기 등)가 섞이면 NaN을 돌려주고 칸을 붉게 표시한다.
    전에는 숫자 아닌 글자를 지워 버려 '-1000'이 1,000으로, '1e6'이 16으로 계산됐다. 자릿수 상한은 금액 12자리(9,999억원)·사람과 부동산 수 4자리(d=4):
    그보다 크면 자바스크립트 정수 정밀도(2^53)를 넘어 곱셈이 틀릴 수 있다(Codex 2차 지적, 당사자 수 15자리에서 송달료가 3,024원 적게 나옴). */
@@ -2371,7 +2381,7 @@ function line(t){return '<tr><td colspan="2">'+t+'</td></tr>'}
 /* 화면 읽기 프로그램에는 결과 요약 한 줄(오류면 그 이유)을 알린다. 정상 결과는 입력하는 동안 글자마다 읽지 않도록 0.5초 기다린다 */
 var ST;function say(t){clearTimeout(ST);ST=setTimeout(function(){$('l_status').textContent=t},500)}
 function fail(msg){$('l_note').onclick=null;$('l_total').textContent='—';$('l_table').innerHTML=msg?line(msg):'';$('l_foot').textContent='';clearTimeout(ST);$('l_status').textContent=msg||''}
-var FOOT='빌린 돈을 차용으로 보는 것을 전제로, 입력한 한 건의 1년 단위 차이만 계산합니다(상속세 및 증여세법 제41조의4). 대출기간을 정하지 않았으면 1년으로 보고, 1년 이상이면 1년이 되는 날의 다음 날에 새로 빌린 것으로 보아 해마다 다시 계산합니다. 증여일(빌린 날)부터 거슬러 1년 안에 동일한 거래가 있으면 이익을 합산해 1천만원과 비교합니다(제43조 제2항). 증여세액은 다른 증여와 공제를 함께 따져야 해 계산하지 않습니다.';
+var FOOT=['빌린 돈을 차용으로 보는 것을 전제로, 입력한 한 건의 1년 단위 차이만 계산합니다(상속세 및 증여세법 제41조의4). 대출기간을 정하지 않았으면 1년으로 보고, 1년 이상이면 1년이 되는 날의 다음 날에 새로 빌린 것으로 보아 해마다 다시 계산합니다.','증여일(빌린 날)부터 거슬러 1년 안에 동일한 거래가 있으면 이익을 합산해 1천만원과 비교합니다(제43조 제2항). 증여세액은 다른 증여와 공제를 함께 따져야 해 계산하지 않습니다.'];
 function calc(){var A=amt(),P=paid(),B=bp($('l_rate'));
  /* 오류 문구에 붉게 표시한 칸 이름을 모두 적는다(Codex 1라운드 권고 ①) */
  var nm=[];if(A===null||A===0||isNaN(A))nm.push('빌린 금액');if(typeof B==='number'&&isNaN(B))nm.push('약정 이자율');if(typeof P==='number'&&isNaN(P))nm.push('실제로 지급한 이자');
@@ -2379,8 +2389,7 @@ function calc(){var A=amt(),P=paid(),B=bp($('l_rate'));
  if(A===null){fail('빌린 금액을 적어 주세요.');return}
  if(A===0){fail('빌린 금액은 1원 이상이어야 계산합니다.');return}
  var G=A*R,AG=B===null?null:A*B,PU=P!==null?P*10000:(AG===null?0:AG),D=Math.max(0,G-PU),over=D>=T;
- var tail=' · 원 미만 버림';
- $('l_total').innerHTML=lxWon(won(D))+'<small>1년 차이 · '+(over?'1천만원 이상이라 전액이 증여재산가액입니다(제41조의4)':'이 한 건만 보면 1천만원 미만이라 증여재산가액에서 빠집니다(제41조의4)')+tail+'</small>';
+ $('l_total').innerHTML=lxWon(won(D))+'<small>1년 차이 · '+(over?'1천만원 이상이라 전액이 증여재산가액입니다(제41조의4)':'이 한 건만 보면 1천만원 미만이라 증여재산가액에서 빠집니다(제41조의4)')+'</small>';
  var h=row('빌린 금액','',lxWon(A))+row('1년 적정 이자','빌린 금액 × 연 4.6%',lxWon(won(G)));
  if(AG!==null)h+=row('1년 약정 이자','빌린 금액 × 연 '+pct(B),lxWon(won(AG)));
  h+=row('1년 실제 지급 이자',P!==null?'입력한 금액':(AG!==null?'비워 두어 약정 이자를 모두 지급했다고 봄':'비워 두어 0원(무이자)으로 봄'),lxWon(won(PU)));
@@ -2391,7 +2400,7 @@ function calc(){var A=amt(),P=paid(),B=bp($('l_rate'));
   h+=line('약정 이자율로 바꾸면 빌린 금액의 연 '+pct(nb)+' 이상입니다(소수 둘째 자리 올림). 계산은 약정이 아니라 실제로 지급한 이자로 합니다.');
   s+=' 1년에 '+lxWon(need)+' 이상 실제로 지급하면 1천만원 미만이 됩니다.'}
  else if(PU===0)h+=line('무이자라도 빌린 금액이 '+lxWon(FREE)+' 이하이면 1년 차이가 1천만원 미만입니다.');
- $('l_table').innerHTML=h;$('l_foot').textContent=FOOT;say(s);
+ $('l_table').innerHTML=h;lxFoot('l_foot',[lxRound].concat(FOOT));say(s);
  $('l_note').onclick=function(){try{window.sessionStorage.setItem('lawnomics_note',JSON.stringify({a:A,r:B}))}catch(e){}};   /* [lawnomics-tools 차용증 양식] r4: 누를 때 금액·이자율(비우면 null)을 같은 탭 sessionStorage로 넘긴다(주소에 싣지 않음) */
 }
 ['l_amt','l_rate','l_paid'].forEach(function(id){$(id).addEventListener('input',calc)});calc();

@@ -2297,6 +2297,13 @@ body.pf-post .pf-tools-end{display:none}
 .lx-calc table.lx-break tr.sum td{font-weight:800;border-top:2px solid var(--c-line);border-bottom:0}
 .lx-calc .lx-src{font-size:13px;color:var(--c-sub);margin:14px 0 0;line-height:1.7}
 .lx-calc .lx-src li{margin:2px 0}
+/* [lawnomics-tools 계산기 결과 칸 손질] 2026-12-01 결과 아래 안내 상자(.lx-foot): 짧은 항목, 첫 항목은 반올림 문장. 색 디자인 쪽은 그 옷의 옅은 회색 상자와 같게 */
+.lx-calc .lx-foot{margin:14px 0 0;padding:12px 14px 12px 32px;border-radius:8px;background:#F7F5F1;font-size:14px;line-height:1.8;color:var(--c-cool-text)}
+.lx-calc .lx-foot li{margin:3px 0}
+.lx-calc .lx-foot:empty{display:none}
+.svc-calc .article-body .lx-calc .lx-foot{margin:18px 0 0;padding:14px 18px 14px 36px;background:#F9FAFB;border-radius:10px;font-size:14.5px;line-height:1.75;color:var(--c-cool-text)}
+.svc-calc .article-body .lx-calc .lx-foot li{margin:0 0 6px}
+.svc-calc .article-body .lx-calc .lx-foot li:last-child{margin-bottom:0}
 .lx-note{font-size:14px;color:var(--c-sub);border-top:1px solid var(--c-line);padding-top:14px;margin-top:8px;line-height:1.7}
 .lx-note a,.lx-calc .lx-src a,.article-body p a{text-decoration:underline;text-underline-offset:2px}
 @media print{.lx-break tr{break-inside:avoid}}
@@ -2329,6 +2336,9 @@ body.pf-post .pf-tools-end{display:none}
 <script>
 
 function lxWon(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+/* [lawnomics-tools 계산기 결과 칸 손질] 안내 상자(빈 항목은 건너뜀)와 반올림 문장 */
+var lxRound='금액은 1원 미만을 버리고 표시했습니다.';
+function lxFoot(id,items){var el=document.getElementById(id);el.textContent='';items.forEach(function(t){if(t){var li=document.createElement('li');li.textContent=t;el.appendChild(li)}})}
 /* 입력 검사(2026-10-24 검수): 숫자와 쉼표·공백만 받는다. 비었으면 null, 그 밖의 글자(음수 기호·소수점·e 표기 등)가 섞이면 NaN을 돌려주고 칸을 붉게 표시한다.
    전에는 숫자 아닌 글자를 지워 버려 '-1000'이 1,000으로, '1e6'이 16으로 계산됐다. 자릿수 상한은 금액 12자리(9,999억원)·사람과 부동산 수 4자리(d=4):
    그보다 크면 자바스크립트 정수 정밀도(2^53)를 넘어 곱셈이 틀릴 수 있다(Codex 2차 지적, 당사자 수 15자리에서 송달료가 3,024원 적게 나옴). */
