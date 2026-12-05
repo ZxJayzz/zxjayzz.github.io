@@ -2,7 +2,7 @@
   "id": "/",
   "name": "로노믹스",
   "short_name": "로노믹스",
-  "description": "증여세·상속세·전월세 전환·소송비용 계산기와 차용증·내용증명·법원 서류 양식, 법령·판례 검색",
+  "description": "증여세·상속세·취득세·중개보수·전월세 전환·이자·소송비용 계산기와 차용증·내용증명·법원 서류 양식, 법령·판례 검색",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/tools/?utm_source=app&utm_medium=pwa",
@@ -10,9 +10,78 @@
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#1C1210",
+  "categories": [
+    "finance",
+    "utilities"
+  ],
   "icons": [
-    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "증여세 계산기",
+      "short_name": "증여세",
+      "url": "/tools/gift-tax.html?utm_source=app&utm_medium=shortcut",
+      "icons": [
+        {
+          "src": "/app/sc-gift.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "상속세 계산기",
+      "short_name": "상속세",
+      "url": "/tools/inheritance-tax.html?utm_source=app&utm_medium=shortcut",
+      "icons": [
+        {
+          "src": "/app/sc-inh.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "중개보수 계산기",
+      "short_name": "중개보수",
+      "url": "/tools/brokerage-fee.html?utm_source=app&utm_medium=shortcut",
+      "icons": [
+        {
+          "src": "/app/sc-brk.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "법령·판례 검색",
+      "short_name": "법령 검색",
+      "url": "/tools/law-search.html?utm_source=app&utm_medium=shortcut",
+      "icons": [
+        {
+          "src": "/app/sc-law.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
