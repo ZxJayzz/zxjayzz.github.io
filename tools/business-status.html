@@ -26,10 +26,10 @@ gtag('config', 'G-YVS035JLZD');
 
 <meta content='https://www.lawnomics.com/tools/business-status.html' property='og:url'/>
 <meta content='사업자 휴폐업 조회' property='og:title'/>
-<meta content='사업자등록번호로 국세청에 등록된 사업자의 휴업·폐업 여부와 과세유형, 폐업일을 확인합니다.' property='og:description'/>
+<meta content='사업자등록번호로 국세청 자료에서 휴업·폐업 여부와 과세유형을 확인하고, 공정거래위원회가 공개하는 통신판매업 신고 정보(상호·신고번호·인터넷 주소)도 함께 봅니다.' property='og:description'/>
 <meta content='https://www.lawnomics.com/icon-512.png' property='og:image'/>
 <!-- SEO: Basic Meta (canonical, feed는 all-head-content가 자동 생성) -->
-<meta content='사업자등록번호로 국세청에 등록된 사업자의 휴업·폐업 여부와 과세유형, 폐업일을 확인합니다.' name='description'/>
+<meta content='사업자등록번호로 국세청 자료에서 휴업·폐업 여부와 과세유형을 확인하고, 공정거래위원회가 공개하는 통신판매업 신고 정보(상호·신고번호·인터넷 주소)도 함께 봅니다.' name='description'/>
 <meta content='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' name='robots'/>
 <meta content='#1C1210' name='theme-color'/>
 <!-- SEO: Sitemap (canonical, feed는 all-head-content가 처리) -->
@@ -43,7 +43,7 @@ gtag('config', 'G-YVS035JLZD');
 <!-- SEO: Twitter Card -->
 <meta content='summary_large_image' name='twitter:card'/>
 <meta content='로노믹스 — 법과 숫자로 지키는 내 돈: 사업자 휴폐업 조회' name='twitter:title'/>
-<meta content='사업자등록번호로 국세청에 등록된 사업자의 휴업·폐업 여부와 과세유형, 폐업일을 확인합니다.' name='twitter:description'/>
+<meta content='사업자등록번호로 국세청 자료에서 휴업·폐업 여부와 과세유형을 확인하고, 공정거래위원회가 공개하는 통신판매업 신고 정보(상호·신고번호·인터넷 주소)도 함께 봅니다.' name='twitter:description'/>
 <meta content='https://www.lawnomics.com/icon-512.png' name='twitter:image'/>
 <!-- SEO: Organization Schema (site-level) -->
 <script type='application/ld+json'>
@@ -1896,7 +1896,7 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
   "@type": "WebApplication",
   "@id": "https://www.lawnomics.com/tools/business-status.html#app",
   "name": "사업자 휴폐업 조회",
-  "description": "사업자등록번호 10자리로 국세청에 등록된 사업자의 상태(계속사업자·휴업자·폐업자)와 과세유형, 폐업일을 확인합니다.",
+  "description": "사업자등록번호 10자리로 국세청 자료에서 사업자 상태(계속사업자·휴업자·폐업자)와 과세유형을 확인하고, 공정거래위원회가 공개하는 통신판매업 신고 정보도 함께 봅니다.",
   "url": "https://www.lawnomics.com/tools/business-status.html",
   "inLanguage": "ko-KR",
   "applicationCategory": "BusinessApplication",
@@ -1915,7 +1915,7 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
     "@id": "https://www.lawnomics.com/#website"
   },
   "datePublished": "2026-11-12",
-  "dateModified": "2026-11-12"
+  "dateModified": "2026-12-06"
 }
 </script>
 </head>
@@ -1967,7 +1967,8 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
 </div>
 </div>
 <div class='article-body'>
-<!-- lawnomics 사업자 휴폐업 조회(2026-11-12, web/biz/tool.html. API POST /v0/biz/status, 규칙은 api/app/biz.py). 번호는 주소·저장소·분석 도구에 남기지 않는다 -->
+<!-- lawnomics 사업자 휴폐업 조회(2026-11-12, web/biz/tool.html. API POST /v0/biz/status, 규칙은 api/app/biz.py). 번호는 주소·저장소·분석 도구에 남기지 않는다
+     2026-12-05 통신판매업 신고 정보(공정거래위원회)·국세청 칸 셋·결과별 다음 걸음, 11-12 미룬 손질 셋(조회 중 잘못된 입력 경쟁·미등록 인쇄 안내·장애 반복 안내) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&amp;display=swap">
 <style>
 .bz{font-size:16px;color:var(--c-text);margin:4px 0 32px}
@@ -1997,10 +1998,14 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
 .bz .bz-badge{display:inline-block;margin:5px 0 0;padding:1px 8px 0 10px;border:1px solid var(--nv);font-size:11px;font-weight:700;letter-spacing:1.5px;line-height:1.8;color:var(--nv)}
 .bz .bz-card .bz-head h2{font-family:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,serif;margin:0!important;font-size:28px!important;font-weight:700;line-height:1.35!important;letter-spacing:-.01em!important;color:var(--nv)!important}
 .bz .bz-note{margin:12px 0 0;padding:10px 12px;background:var(--pn);font-size:14px;line-height:1.7;color:var(--ink)}
-.bz .bz-meta{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 14px;margin:18px 0 0;padding:0 0 14px;border-bottom:1px solid var(--ln);font-size:15px;line-height:1.7}
+.bz .bz-meta{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 14px;margin:18px 0 0;padding:0 0 14px;border-bottom:1px solid var(--ln);font-size:15px;line-height:1.7}
 .bz .bz-meta dt{color:var(--mu)}
 .bz .bz-meta dd{margin:0}
 .bz .bz-fnote{margin:12px 0 0;font-size:13px;line-height:1.7;color:var(--mu)}
+.bz .bz-sec{margin:26px 0 0}
+.bz .bz-card .bz-sec h3{font-family:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,serif;margin:0 0 4px!important;font-size:20px!important;font-weight:700;line-height:1.4!important;color:var(--nv)!important}
+.bz .bz-rec{margin:12px 0 0}
+.bz .bz-empty{margin:10px 0 0;font-size:15px;line-height:1.7}
 .bz .bz-next{margin:18px 0 0;font-size:15px;line-height:1.75}
 .bz .bz-next li{margin:0 0 4px}
 .bz .bz-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;margin:22px 0 0;padding:10px 0 0;border-top:1px solid var(--ln);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.8;color:var(--mu)}
@@ -2019,7 +2024,7 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
 .bz .bz-brand small,.bz .bz-kind{font-size:11px;letter-spacing:1.6px}
 .bz .bz-badge{font-size:12px}
 .bz .bz-card .bz-head h2{font-size:24px!important}
-.bz .bz-meta{grid-template-columns:84px minmax(0,1fr)}
+.bz .bz-meta{grid-template-columns:112px minmax(0,1fr)}
 .bz .bz-foot{font-size:12px}
 }
 @page{size:A4;margin:18mm 20mm 16mm}
@@ -2035,13 +2040,13 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
 }
 </style>
 <div class="bz" id="bz">
-<p class="bz-lead">사업자등록번호 10자리로 국세청에 등록된 사업자의 상태(계속사업자·휴업자·폐업자)와 과세유형, 폐업일을 확인합니다.</p>
+<p class="bz-lead">사업자등록번호 10자리로 국세청 자료에서 사업자 상태(계속사업자·휴업자·폐업자)와 과세유형을 확인하고, 공정거래위원회가 공개하는 통신판매업 신고 정보도 함께 봅니다.</p>
 <form class="bz-box" id="bz-form" autocomplete="off"><label for="bz-q">사업자등록번호</label>
 <div class="bz-row"><input id="bz-q" type="text" inputmode="numeric" maxlength="14" placeholder="예: 123-45-67890" enterkeyhint="search" aria-describedby="bz-hint"><button type="submit" class="bz-btn">조회</button></div>
-<p class="bz-hint" id="bz-hint">번호는 세금계산서나 영수증에 적혀 있습니다. 입력한 번호는 조회에만 쓰고 저장하지 않습니다.</p></form>
+<p class="bz-hint" id="bz-hint">번호는 세금계산서·영수증이나 쇼핑몰 화면 맨 아래에 적혀 있습니다. 입력한 번호는 조회에만 쓰고 저장하지 않습니다.</p></form>
 <noscript><p class="bz-status err">자바스크립트를 켜거나 국세청 홈택스에서 조회해 주세요.</p></noscript>
 <div id="bz-out" aria-live="polite"></div>
-<div class="bz-about"><h3>자료 안내</h3><p>국세청 「사업자등록정보 진위확인 및 상태조회 서비스」(공공데이터포털) 자료입니다. 국세청 등록 정보와 30분마다 맞추며, 신규 사업자는 반영까지 1~2일 걸릴 수 있습니다.</p><p>입력한 번호는 국세청 조회에만 씁니다. 자세한 내용은 <a href="/p/blog-page_04.html">개인정보처리방침</a>에 있습니다.</p></div>
+<div class="bz-about"><h3>자료 안내</h3><p>국세청 「사업자등록정보 진위확인 및 상태조회 서비스」(공공데이터포털) 자료입니다. 국세청 등록 정보와 30분마다 맞추며, 신규 사업자는 반영까지 1~2일 걸릴 수 있습니다.</p><p>통신판매업 신고 정보는 공정거래위원회 「통신판매사업자 등록상세 제공 서비스」(공공데이터포털) 자료입니다.</p><p>입력한 번호는 사업자 상태와 통신판매업 신고 정보를 조회할 때만 씁니다. 자세한 내용은 <a href="/p/blog-page_04.html">개인정보처리방침</a>에 있습니다.</p></div>
 </div>
 <script>
 (function () {
@@ -2060,7 +2065,16 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
     '<line x1="22" y1="32" x2="9" y2="57"/><line x1="22" y1="32" x2="35" y2="57"/><line x1="98" y1="32" x2="85" y2="57"/><line x1="98" y1="32" x2="111" y2="57"/>' +
     '<path d="M 7 57 A 15 10.5 0 0 0 37 57"/><path d="M 83 57 A 15 10.5 0 0 0 113 57"/><line x1="40" y1="93" x2="80" y2="93"/></g></svg>';
   var NOTE = "‘계속사업자’는 사업자등록 상태이며, 지급능력·체납 여부·거래 안전을 뜻하지 않습니다.";
-  var seq = 0;
+  var NOTE_GONE = "번호를 잘못 입력했거나, 등록이 삭제됐거나, 새로 개업해 아직 반영되지 않은 경우일 수 있습니다. 폐업했다는 뜻은 아닙니다.";
+  var L = {   /* 결과 아래 다음 걸음에서 잇는 쪽(2026-12-05) */
+    cp: '<a href="/guide/counterparty-check.html#s2">거래상대 확인 안내</a>',
+    company: '<a href="/tools/company.html">기업 공시 조회</a>',
+    court: '<a href="/2026/11/unpaid-money-court-procedures.html">법원 절차 고르는 법</a>',
+    pay: '<a href="/tools/payment-order-cost.html">지급명령 비용 계산기</a>',
+    loan: '<a href="/tools/certified-mail-loan.html">빌려준 돈 내용증명 양식</a>',
+    police: '<a href="https://cyberbureau.police.go.kr/prevention/sub7.jsp?mid=020600" target="_blank" rel="noopener">경찰청 사이버 사기피해 신고여부 확인</a>'   /* 2026-12-06 원문 확인: 전화·계좌번호·이메일을 최근 3개월 3회 이상 신고된 번호와 비교 */
+  };
+  var seq = 0, fails = 0;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function digits(v) { var s = String(v || "").trim(); return /^[0-9\- ]+$/.test(s) ? s.replace(/[\- ]/g, "") : ""; }
   function fmt(d) { return d.slice(0, 3) + "-" + d.slice(3, 5) + "-" + d.slice(5); }
@@ -2068,32 +2082,70 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
     var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || "");
     return m ? (+m[1]) + ". " + (+m[2]) + ". " + (+m[3]) + ". " + m[4] + ":" + m[5] : "";
   }
-  function track(result) { try { if (typeof window.gtag === "function") window.gtag("event", "biz_status", {result: result}); } catch (e) { /* 측정 실패는 화면에 영향 없음 */ } }
+  function track(result, ec) {   /* 번호·결과 내용은 보내지 않는다. 통신판매업 칸은 찾음·없음·실패·꺼짐만 */
+    try { if (typeof window.gtag === "function") window.gtag("event", "biz_status", ec ? {result: result, ec: ec} : {result: result}); } catch (e) { /* 측정 실패는 화면에 영향 없음 */ }
+  }
   function status(text, err) { out.innerHTML = '<p class="bz-status' + (err ? " err" : "") + '" role="status">' + esc(text) + "</p>"; }
+  function ecState(ec) { return !ec ? "off" : !ec.ok ? "error" : (ec.items && ec.items.length) ? "found" : "none"; }
+  function ecommerce(ec) {   /* 공정거래위원회 통신판매업 신고(서버가 대표자 이름·연락처·주소를 빼고 보낸다). 인터넷 주소는 링크로 만들지 않는다 */
+    if (!ec) return "";
+    var h = '<section class="bz-sec" aria-label="통신판매업 신고"><h3>통신판매업 신고</h3>';
+    if (!ec.ok) return h + '<p class="bz-fnote">' + esc(ec.message || "통신판매업 신고 정보를 불러오지 못했습니다.") + " 국세청 조회 결과는 위와 같습니다.</p></section>";
+    var items = ec.items || [];
+    if (!items.length) return h + '<p class="bz-empty">공정거래위원회 자료에 통신판매업 신고 기록이 없습니다.</p>' +
+      '<p class="bz-fnote">통신판매를 하지 않거나 거래 횟수·규모가 작아 신고 의무가 없는 사업자도 있습니다.</p></section>';
+    var recs = items.map(function (it) {
+      var r = "";
+      function row(k, v) { if (v) r += "<dt>" + k + "</dt><dd>" + esc(v) + "</dd>"; }
+      row("상호", it.name); row("구분", it.kind); row("신고번호", it.report_no); row("신고일", it.reported); row("영업 상태", it.state);
+      row("폐업일", it.closed); row("신고 기관", it.office); row("인터넷 주소", it.domain); row("취급 품목", it.goods); row("판매 방식", it.method);
+      return '<dl class="bz-meta bz-rec">' + r + "</dl>";
+    }).join("");
+    var more = ec.total > items.length ? '<p class="bz-fnote">신고 기록 ' + esc(ec.total) + "건 중 신고일이 가장 최근인 " + items.length + "건입니다.</p>" : "";
+    return h + recs + more + '<p class="bz-fnote">쇼핑몰 화면 맨 아래에 적힌 상호·신고번호·인터넷 주소와 비교해 보세요. 자료: ' +
+      esc(ec.source || "공정거래위원회 통신판매사업자 등록상세(공공데이터포털)") + "</p></section>";
+  }
+  function nextSteps(d) {   /* 결과마다 다음 걸음을 달리 보인다(2026-12-05). 입금 전 확인 줄은 계속사업자·미등록에만(2026-12-06 사용자 선택 문구) */
+    var li, police = "돈을 보내기 전이라면 상대 계좌번호·전화번호의 사기 신고 이력을 " + L.police + "에서 조회할 수 있습니다.";
+    if (!d.registered) li = ["입력한 번호가 세금계산서·영수증이나 쇼핑몰 화면 맨 아래에 적힌 번호와 같은지 확인해 주세요.", police,
+      "다른 확인 방법은 " + L.cp + "에 있습니다."];
+    else if (d.status_cd === "02" || d.status_cd === "03") li = ["받을 돈이 있다면 " + L.court + "을 먼저 보세요.",
+      "지급명령을 신청한다면 " + L.pay + "로 인지액과 송달료를 미리 계산해 보세요.",
+      "빌려준 돈이라면 " + L.loan + "으로 내용증명을 만들 수 있습니다.",
+      "등기와 공시까지 확인하는 순서는 " + L.cp + "에 있습니다."];
+    else li = [police, "등기와 공시까지 확인하는 순서는 " + L.cp + "에 있습니다.",
+      "상대가 상장사라면 " + L.company + "에서 공시와 재무를 볼 수 있습니다.",
+      "못 받은 돈이 있다면 " + L.court + "을 먼저 보세요."];
+    return '<ul class="bz-next">' + li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+  }
   function card(num, d) {
     var head = d.registered ? esc(d.status) : "국세청에 등록되지 않은 번호";
     var rows = "<dt>사업자등록번호</dt><dd>" + esc(fmt(num)) + "</dd>";
     if (d.registered) {
       rows += "<dt>과세유형</dt><dd>" + (d.tax_type ? esc(d.tax_type) : "-") + "</dd>";
+      if (d.tax_type_changed) rows += "<dt>과세유형 전환일</dt><dd>" + esc(d.tax_type_changed) + "</dd>";
+      if (d.prev_tax_type) rows += "<dt>이전 과세유형</dt><dd>" + esc(d.prev_tax_type) + "</dd>";
+      if (d.invoice_date) rows += "<dt>세금계산서 적용일</dt><dd>" + esc(d.invoice_date) + "</dd>";
       if (d.end_date) rows += "<dt>폐업일</dt><dd>" + esc(d.end_date) + "</dd>";
     } else {
       rows += "<dt>조회 결과</dt><dd>" + esc(d.message || "국세청에 등록되지 않은 사업자등록번호입니다") + "</dd>";
     }
     rows += "<dt>조회 시각</dt><dd>" + esc(when(d.checked_at)) + "</dd><dt>자료</dt><dd>" + esc(d.source || "국세청 사업자등록정보 상태조회(공공데이터포털)") + "</dd>";
-    var fnote = d.registered ? "" : '<p class="bz-fnote">번호를 잘못 입력했거나, 등록이 삭제됐거나, 새로 개업해 아직 반영되지 않은 경우일 수 있습니다. 폐업했다는 뜻은 아닙니다.</p>';
     return '<section class="bz-card" aria-label="사업자 상태 조회 결과">' +
       '<header class="bz-head"><div class="bz-lh"><div class="bz-brand">' + MARK + "<span><b>PONTIS</b><small>BY LAWRIUM · 사업자 상태 조회</small></span></div>" +
-      '<div class="bz-kind">BUSINESS STATUS CHECK<br><span class="bz-badge">국세청 공개 조회 결과</span></div></div>' +
+      '<div class="bz-kind">BUSINESS STATUS CHECK<br><span class="bz-badge">공개 자료 조회 결과</span></div></div>' +
       '<h2 tabindex="-1">' + head + "</h2></header>" +
-      (d.registered ? '<p class="bz-note">' + esc(NOTE) + "</p>" : "") +
-      '<dl class="bz-meta">' + rows + "</dl>" + fnote +
+      '<p class="bz-note">' + esc(d.registered ? NOTE : NOTE_GONE) + "</p>" +   /* 미등록 결과도 인쇄본에 안내가 남게 카드 안에 둔다 */
+      '<dl class="bz-meta">' + rows + "</dl>" +
       '<p class="bz-fnote">국세청에 등록된 정보와 30분 주기로 맞춰지며, 새로 개업한 사업자는 반영까지 1~2일이 걸릴 수 있습니다.</p>' +
-      '<ul class="bz-next"><li>상대가 상장사라면 <a href="/tools/company.html">기업 공시 조회</a>에서 공시와 재무를 볼 수 있습니다.</li>' +
-      '<li>등기와 공시까지 확인하는 순서는 <a href="/guide/counterparty-check.html#s2">거래상대 확인 안내</a>에 있습니다.</li>' +
-      '<li>못 받은 돈이 있다면 <a href="/2026/11/unpaid-money-court-procedures.html">법원 절차 고르는 법</a>을 먼저 보세요.</li></ul>' +
+      ecommerce(d.ecommerce) + nextSteps(d) +
       '<div class="bz-foot"><span>PONTIS BY LAWRIUM CONSULTING · 사업자 상태 조회</span><span class="bz-site">lawnomics.com</span><span class="bz-printhead"></span></div>' +
       "</section>" +
-      '<div class="bz-save"><button type="button" class="bz-print">인쇄·PDF 저장</button><p>인쇄 창에서 PDF로 저장할 수 있습니다. 조회한 시각이 함께 찍힙니다.</p></div>';
+      '<div class="bz-save"><button type="button" class="bz-print">인쇄·PDF 저장</button><p>인쇄 창에서 PDF로 저장할 수 있습니다. 조회한 번호와 시각이 함께 찍힙니다.</p></div>';
+  }
+  function failed(text) {   /* 연달아 실패하면 홈택스 길을 덧붙인다(2026-11-12 Codex 고치면 좋음: 장애가 길 때) */
+    fails += 1;
+    status(fails >= 2 ? text + " 계속 안 되면 국세청 홈택스에서도 사업자 상태를 조회할 수 있습니다." : text, true);
   }
   function lookup(num) {
     var my = ++seq;
@@ -2107,10 +2159,11 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
         if (my !== seq) return;
         if (!r.ok || !d.ok) {
           track("error");
-          status((d && d.message) || "국세청 조회 서비스에 연결하지 못했습니다(오류 " + r.status + "). 잠시 뒤 다시 시도해 주세요.", true);
+          failed((d && d.message) || "국세청 조회 서비스에 연결하지 못했습니다(오류 " + r.status + "). 잠시 뒤 다시 시도해 주세요.");
           return;
         }
-        track("shown");
+        fails = 0;
+        track("shown", ecState(d.ecommerce));
         out.innerHTML = card(num, d);
         var h2 = out.querySelector("h2"); if (h2) h2.focus();
       });
@@ -2118,13 +2171,16 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
       clearTimeout(timer);
       if (my !== seq) return;
       track("error");
-      status(e && e.name === "AbortError" ? "응답이 늦어 기다리기를 멈췄습니다. 잠시 뒤 다시 시도해 주세요." : "서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", true);
+      failed(e && e.name === "AbortError" ? "응답이 늦어 기다리기를 멈췄습니다. 잠시 뒤 다시 시도해 주세요." : "서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
     });
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var d = digits(q.value);
-    if (d.length !== 10) { status("사업자등록번호 10자리를 숫자로 입력해 주세요. '-'는 넣어도 되고 빼도 됩니다.", true); q.focus(); return; }
+    if (d.length !== 10) {
+      seq += 1;   /* 조회 중에 잘못 입력하면 앞 조회의 답이 늦게 와도 그리지 않는다(2026-11-12 Codex 고치면 좋음) */
+      status("사업자등록번호 10자리를 숫자로 입력해 주세요. '-'는 넣어도 되고 빼도 됩니다.", true); q.focus(); return;
+    }
     lookup(d);
   });
   bz.addEventListener("click", function (e) {
