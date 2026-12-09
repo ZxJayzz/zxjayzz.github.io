@@ -2492,7 +2492,7 @@ mark.nt-f.nt-e{background:#FFF0AD}
 <div class="lx-calc" id="mcalc">
 <h2>내용증명 만들기</h2>
 <ul class="lx-scope">
-<li><b>이 양식으로 쓰는 경우</b> 한 사람에게 한 번 빌려준 돈을 돌려 달라고 할 때 씁니다. 여러 번 나누어 빌려준 돈이나 물건값을 요청할 때는 워드 파일을 내려받아 고쳐 씁니다. 전세·월세 보증금을 돌려 달라고 할 때는 <a href="/tools/certified-mail-deposit.html">전세보증금 내용증명 양식</a>을 씁니다.</li>
+<li><b>이 양식으로 쓰는 경우</b> 한 사람에게 한 번 빌려준 돈을 돌려 달라고 할 때 씁니다. 여러 번 나누어 빌려준 돈이나 물건값을 달라고 할 때는 워드 파일을 내려받아 고쳐 써 주세요. 전세·월세 보증금을 돌려 달라고 할 때는 <a href="/tools/certified-mail-deposit.html">전세보증금 내용증명 양식</a>을 써 주세요.</li>
 </ul>
 <div class="g-box">
 <p class="lx-lab">보내는 사람(빌려준 사람)</p>
@@ -2514,7 +2514,7 @@ mark.nt-f.nt-e{background:#FFF0AD}
 <div class="lx-grid">
 <div><label for="m_d0">빌려준 날</label><input id="m_d0" type="date"></div>
 <div><label for="m_amt">빌려준 금액 (원)</label><input id="m_amt" inputmode="numeric" placeholder="예: 10,000,000"></div>
-<div><label for="m_back">그동안 돌려받은 원금 (원)</label><input id="m_back" inputmode="numeric" aria-describedby="m_back_h"><div class="lx-hint" id="m_back_h">없으면 비워 둡니다. 이자를 정했다면 받은 돈은 비용·이자·원금 순서로 채우는 것이 원칙입니다(민법 제479조 제1항)</div></div>
+<div><label for="m_back">그동안 돌려받은 원금 (원)</label><input id="m_back" inputmode="numeric" aria-describedby="m_back_h"><div class="lx-hint" id="m_back_h">해당하는 금액이 없으면 비워 두세요. 이자를 정했다면 돌려받은 돈은 비용·이자·원금 순서로 충당하는 것이 원칙입니다(민법 제479조 제1항)</div></div>
 <div><label for="m_duemode">갚기로 한 날</label><select id="m_duemode"><option value="y" selected>정한 날이 있습니다</option><option value="n">정하지 않았습니다</option></select></div>
 <div id="m_duebox"><label for="m_due">갚기로 한 날짜</label><input id="m_due" type="date"></div>
 </div>
@@ -2704,7 +2704,7 @@ function calc(){var c=cur();CUR=c;
  $('m_foot').textContent=w.length?w.join(' ')+' 날짜를 확인해 주세요.':(good(c.rem)?'':'빌려준 금액을 넣으면 남은 원금이 표시됩니다.')}
 function copyText(t){try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok}catch(e){return false}}
 $('m_copy').addEventListener('click',function(){var t=docT(CUR||cur());
- function done(ok){$('m_msg').textContent=ok?'내용증명을 복사했습니다.':'복사하지 못했습니다. 미리 보기에서 글자를 골라 복사해 주세요.'}
+ function done(ok){$('m_msg').textContent=ok?'내용증명을 복사했습니다.':'복사하지 못했습니다. 미리 보기에서 내용을 직접 선택해 복사해 주세요.'}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(copyText(t))});else done(copyText(t))});
 $('m_printbtn').addEventListener('click',function(){var c=CUR||cur(),w=null;try{w=window.open('','_blank')}catch(e){w=null}
  if(!w){$('m_msg').textContent='새 창이 막혀 이 화면을 그대로 인쇄합니다.';window.print();return}
@@ -2719,12 +2719,12 @@ calc();
 <h2>보내기 전에 확인할 것</h2>
 <ul>
 <li>우체국에는 A4 용지에 인쇄한 원본 1부와 복사본 2부를 냅니다. 우체국이 복사본 1부를 발송 다음 날부터 3년 동안 보관하고 1부는 돌려줍니다(우편법 시행규칙 제48조 제1항·제3항, 제49조 제1항).</li>
-<li>문서와 봉투에 적는 보내는 사람과 받는 사람의 이름·주소가 같아야 합니다. 봉투는 열린 채로 가져가 창구 직원 앞에서 문서를 넣고 봉합니다(제51조 제1항, 제52조 제4항).</li>
+<li>보내는 사람과 받는 사람의 이름·주소를 문서와 봉투에 각각 똑같이 적어 주세요. 봉투는 봉하지 않은 채 가져가 창구 직원 앞에서 문서를 넣고 봉합니다(제51조 제1항, 제52조 제4항).</li>
 <li>고친 곳이 있으면 '정정'·'삽입'·'삭제'라는 글자와 글자 수를 여백에 적고 도장이나 지장을 찍거나 서명합니다. 접수한 뒤에는 고칠 수 없습니다(제50조 제1항·제3항).</li>
 <li>내용증명은 어떤 내용의 문서를 언제 보냈는지를 우체국이 증명하는 제도입니다(제25조 제1항 제4호 가목). 빌려준 사실은 이체 내역이나 차용증 같은 자료로 따로 증명해야 하니 함께 보관합니다.</li>
 <li>갚을 날을 정하지 않고 빌려준 돈은 상당한 기간을 정해 돌려 달라고 해야 합니다(민법 제603조 제2항). 지연손해금은 이자를 정했다면 그 이율로, 정하지 않았다면 연 5%로 계산합니다(민법 제379조, 제397조 제1항).</li>
 <li>돌려 달라고 요청한 뒤 6개월 안에 지급명령 신청이나 소송 같은 절차를 밟지 않으면 그 요청으로는 시효가 중단되지 않습니다(민법 제174조).</li>
-<li>문구를 고칠 때는 법에서 정한 절차만 안내합니다. 갚지 않으면 직장이나 가족에게 알리겠다는 문구는 협박이나 공갈로 문제가 될 수 있습니다(형법 제283조 제1항, 제350조 제1항).</li>
+<li>문구를 고칠 때는 법에서 정한 절차만 적어 주세요. 갚지 않으면 직장이나 가족에게 알리겠다는 문구는 협박이나 공갈로 문제가 될 수 있습니다(형법 제283조 제1항, 제350조 제1항).</li>
 </ul>
 <p class="lx-note">근거: 우편법 시행규칙 제25조·제48조·제49조·제50조·제51조·제52조, 민법 제174조·제379조·제387조·제397조·제479조·제603조, 형법 제283조·제350조(국가법령정보센터, 2026년 11월 30일 확인). 마지막 갱신 2026년 11월 30일.</p>
 <h2>이어서 볼 글</h2>

@@ -2367,7 +2367,7 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
   "@type": "WebApplication",
   "@id": "https://www.lawnomics.com/tools/family-loan-interest.html#app",
   "name": "가족 간 차용 이자 차액 계산기 (적정 이자율 연 4.6%)",
-  "description": "가족처럼 가까운 사람에게 돈을 무이자나 낮은 이자로 빌리면, 법이 정한 적정 이자율(연 4.6%)로 계산한 이자와 실제로 지급한 이자의 차이가 빌린 사람의 증여재산가액이 됩니다. 다만 그 차이가 1년에 1천만원 미만이면 빠집니다. 빌린 금액과 이자를 넣으면 1년 차이를 계산합니다.",
+  "description": "가족처럼 가까운 사람에게 돈을 무이자나 낮은 이자로 빌리면, 법이 정한 적정 이자율(연 4.6%)로 계산한 이자에서 실제로 지급한 이자를 뺀 금액이 빌린 사람의 증여재산가액이 됩니다. 다만 그 차이가 1년에 1천만원 미만이면 증여재산가액에 포함하지 않습니다. 빌린 금액과 이자를 넣으면 1년 동안의 이자 차액을 계산합니다.",
   "url": "https://www.lawnomics.com/tools/family-loan-interest.html",
   "inLanguage": "ko-KR",
   "applicationCategory": "FinanceApplication",
@@ -2415,7 +2415,7 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
 </div>
 <main id='main-content'>
 <!-- ==================== MAIN CONTENT ==================== -->
-<section class='svc-hero calc-hero'><div class='in'><div class='row'><span class='hx-ic k-fam'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M18 21a8 8 0 0 0-16 0' /><circle cx='10' cy='8' r='5' /><path d='M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3' /></svg></span><div><p class='k'><a href='/tools/#calc'>계산기</a></p><h1>가족 간 차용 이자 차액 계산기 (적정 이자율 연 4.6%)</h1></div></div><div class='rest'><p class='d'>가족처럼 가까운 사람에게 돈을 무이자나 낮은 이자로 빌리면, 법이 정한 적정 이자율(연 4.6%)로 계산한 이자와 실제로 지급한 이자의 차이가 빌린 사람의 증여재산가액이 됩니다. 다만 그 차이가 1년에 1천만원 미만이면 빠집니다. 빌린 금액과 이자를 넣으면 1년 차이를 계산합니다.</p><ul class='svc-chips'><li><a href='/tools/'>전체</a></li><li><a href='/tools/#calc' class='on' aria-current='true'>계산기·양식</a></li><li><a href='/tools/law-search.html#from=tab'>법령·판례</a></li><li><a href='/tools/company.html'>회사·사업자</a></li></ul></div></div></section>
+<section class='svc-hero calc-hero'><div class='in'><div class='row'><span class='hx-ic k-fam'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M18 21a8 8 0 0 0-16 0' /><circle cx='10' cy='8' r='5' /><path d='M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3' /></svg></span><div><p class='k'><a href='/tools/#calc'>계산기</a></p><h1>가족 간 차용 이자 차액 계산기 (적정 이자율 연 4.6%)</h1></div></div><div class='rest'><p class='d'>가족처럼 가까운 사람에게 돈을 무이자나 낮은 이자로 빌리면, 법이 정한 적정 이자율(연 4.6%)로 계산한 이자에서 실제로 지급한 이자를 뺀 금액이 빌린 사람의 증여재산가액이 됩니다. 다만 그 차이가 1년에 1천만원 미만이면 증여재산가액에 포함하지 않습니다. 빌린 금액과 이자를 넣으면 1년 동안의 이자 차액을 계산합니다.</p><ul class='svc-chips'><li><a href='/tools/'>전체</a></li><li><a href='/tools/#calc' class='on' aria-current='true'>계산기·양식</a></li><li><a href='/tools/law-search.html#from=tab'>법령·판례</a></li><li><a href='/tools/company.html'>회사·사업자</a></li></ul></div></div></section>
 <div class='content-wrap'>
 <div class='main-content'>
 <div class='main section' id='main'><div class='widget Blog' data-version='2' id='Blog1'>
@@ -2476,7 +2476,7 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
 <div class="lx-grid">
 <div><label for="l_amt">빌린 금액 (원)</label><input id="l_amt" inputmode="numeric" value="300,000,000" aria-describedby="l_amt_h"><div class="lx-hint" id="l_amt_h">한 번에 빌린 금액입니다. 나누어 빌렸다면 빌린 날마다 따로 계산하지만, 1년 안의 동일한 거래는 이익을 합산해 1천만원과 비교합니다. 이 계산기는 한 건만 계산합니다</div></div>
 <div><label for="l_rate">약정 이자율 (연 %)</label><input id="l_rate" inputmode="decimal" value="" aria-describedby="l_rate_h"><div class="lx-hint" id="l_rate_h">차용증에 적은 이자율입니다. 무이자면 비워 두거나 0을 적습니다. 0~20%, 소수점 둘째 자리까지</div></div>
-<div><label for="l_paid">1년 동안 실제로 지급한 이자 (원)</label><input id="l_paid" inputmode="numeric" value="" aria-describedby="l_paid_h"><div class="lx-hint" id="l_paid_h">비워 두면 약정 이자를 모두 지급했다고 보고 계산합니다. 법은 실제로 지급한 이자를 뺍니다</div></div>
+<div><label for="l_paid">1년 동안 실제로 지급한 이자 (원)</label><input id="l_paid" inputmode="numeric" value="" aria-describedby="l_paid_h"><div class="lx-hint" id="l_paid_h">비워 두면 약정 이자를 모두 지급했다고 보고 계산합니다. 세법상 이자 차액을 구할 때는 적정 이자율로 계산한 이자에서 실제로 지급한 이자를 뺍니다</div></div>
 </div>
 <div class="lx-result">
 <div class="lx-total" id="l_total">—</div>
@@ -2490,7 +2490,7 @@ body.pf-post .econlaw-post h2{font-size:20px!important}
 <li>같은 조 제2항: 대출기간이 정해지지 않으면 1년으로 보고, 1년 이상이면 1년이 되는 날의 다음 날에 매년 새로 빌린 것으로 보아 계산합니다</li>
 <li>같은 법 시행령 제31조의4 제2항: 기준금액은 1천만원입니다. 제3항: 여러 차례 나누어 빌린 경우에는 각각 빌린 날을 기준으로 계산합니다</li>
 <li>같은 법 제43조 제2항과 시행령 제32조의4 제9호: 증여일부터 소급하여 1년 이내에 동일한 거래 등이 있으면 각 거래의 이익을 합산해 금액기준을 계산합니다</li>
-<li>적정 이자율: 같은 법 시행규칙 제10조의5는 법인세법 시행규칙 제43조 제2항의 이자율로 정하고, 그 조항은 연간 1,000분의 46입니다</li>
+<li>적정 이자율: 같은 법 시행규칙 제10조의5에 따라 법인세법 시행규칙 제43조 제2항의 이자율을 쓰고, 그 이자율은 연간 1,000분의 46입니다</li>
 <li>원문: <a href="/tools/law-search.html#law=001561&amp;from=calc">로노믹스 법령 검색(상속세 및 증여세법)</a> · <a href="https://www.law.go.kr/법령/법인세법시행규칙" rel="noopener">국가법령정보센터(법인세법 시행규칙)</a></li>
 </ul>
 </div>
@@ -2529,7 +2529,7 @@ function line(t){return '<tr><td colspan="2">'+t+'</td></tr>'}
 /* 화면 읽기 프로그램에는 결과 요약 한 줄(오류면 그 이유)을 알린다. 정상 결과는 입력하는 동안 글자마다 읽지 않도록 0.5초 기다린다 */
 var ST;function say(t){clearTimeout(ST);ST=setTimeout(function(){$('l_status').textContent=t},500)}
 function fail(msg){$('l_note').onclick=null;$('l_total').textContent='—';$('l_table').innerHTML=msg?line(msg):'';$('l_foot').textContent='';clearTimeout(ST);$('l_status').textContent=msg||''}
-var FOOT=['빌린 돈을 차용으로 보는 것을 전제로, 입력한 한 건의 1년 단위 차이만 계산합니다(상속세 및 증여세법 제41조의4). 대출기간을 정하지 않았으면 1년으로 보고, 1년 이상이면 1년이 되는 날의 다음 날에 새로 빌린 것으로 보아 해마다 다시 계산합니다.','증여일(빌린 날)부터 거슬러 1년 안에 동일한 거래가 있으면 이익을 합산해 1천만원과 비교합니다(제43조 제2항). 증여세액은 다른 증여와 공제를 함께 따져야 해 계산하지 않습니다.'];
+var FOOT=['빌린 돈을 차용으로 보고, 입력한 한 건에 대해서만 1년 단위로 이자 차액을 계산합니다(상속세 및 증여세법 제41조의4). 대출기간을 정하지 않았으면 1년으로 봅니다. 대출기간이 1년 이상이면 1년이 되는 날의 다음 날에 새로 빌린 것으로 보아 해마다 다시 계산합니다.','증여일(빌린 날)부터 거슬러 1년 안에 동일한 거래가 있으면 이익을 합산해 1천만원과 비교합니다(제43조 제2항). 증여세액은 다른 증여와 공제를 함께 따져야 해 계산하지 않습니다.'];
 function calc(){var A=amt(),P=paid(),B=bp($('l_rate'));
  /* 오류 문구에 붉게 표시한 칸 이름을 모두 적는다(Codex 1라운드 권고 ①) */
  var nm=[];if(A===null||A===0||isNaN(A))nm.push('빌린 금액');if(typeof B==='number'&&isNaN(B))nm.push('약정 이자율');if(typeof P==='number'&&isNaN(P))nm.push('실제로 지급한 이자');
@@ -2564,7 +2564,7 @@ function calc(){var A=amt(),P=paid(),B=bp($('l_rate'));
 <li>법인에게 빌린 경우에는 법인세법 시행령 제89조 제3항에 따른 이자율을 적정 이자율로 봅니다(상속세 및 증여세법 시행령 제31조의4 제1항 단서). 이 계산기는 개인에게 빌린 경우만 계산합니다.</li>
 <li>차용증에 적은 이자와 관계없이 실제로 지급한 이자만 뺍니다(상속세 및 증여세법 제41조의4 제1항 제2호).</li>
 <li>빌린 돈을 차용으로 보고 계산합니다. 원금 자체가 증여인지는 별도로 판단합니다.</li>
-<li>무이자라면 빌린 금액이 217,391,304원 이하일 때 1년 차이가 1천만원 미만입니다.</li>
+<li>무이자라면 빌린 금액이 217,391,304원 이하일 때 1년 동안의 이자 차액이 1천만원 미만입니다.</li>
 </ul>
 <p class="lx-note">근거: 상속세 및 증여세법(법률 제21065호, 2026년 1월 2일 시행) 제41조의4와 제43조 제2항, 같은 법 시행령(대통령령 제36741호, 2026년 10월 1일 시행) 제31조의4와 제32조의4 제9호, 같은 법 시행규칙(재정경제부령 제15호, 2026년 3월 20일 시행) 제10조의5, 법인세법 시행규칙(재정경제부령 제37호, 2026년 7월 1일 시행) 제43조 제2항(국가법령정보센터, 2026년 11월 10일 확인). 마지막 갱신 2026년 11월 10일.</p>
 <h2>이어서 볼 글</h2>

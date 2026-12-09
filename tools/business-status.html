@@ -2076,7 +2076,7 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
 </details></form>
 <noscript><p class="bz-status err">자바스크립트를 켜거나 국세청 홈택스에서 조회해 주세요.</p></noscript>
 <div id="bz-out" aria-live="polite"></div>
-<div class="bz-about"><h3>자료 안내</h3><p>국세청 「사업자등록정보 진위확인 및 상태조회 서비스」(공공데이터포털) 자료입니다. 국세청 등록 정보와 30분마다 맞추며, 신규 사업자는 반영까지 1~2일 걸릴 수 있습니다.</p><p>통신판매업 신고 정보는 공정거래위원회 「통신판매사업자 등록상세 제공 서비스」(공공데이터포털) 자료입니다. 상장사 정보는 금융감독원 전자공시시스템(OpenDART) 기업개황 자료입니다.</p><p>입력한 정보는 조회와 비교에만 씁니다. 자세한 내용은 <a href="/p/blog-page_04.html">개인정보처리방침</a>에 있습니다.</p></div>
+<div class="bz-about"><h3>자료 안내</h3><p>국세청 「사업자등록정보 진위확인 및 상태조회 서비스」(공공데이터포털) 자료입니다. 국세청 등록 정보를 30분마다 반영합니다. 신규 사업자는 반영까지 1~2일 걸릴 수 있습니다.</p><p>통신판매업 신고 정보는 공정거래위원회 「통신판매사업자 등록상세 제공 서비스」(공공데이터포털) 자료입니다. 상장사 정보는 금융감독원 전자공시시스템(OpenDART) 기업개황 자료입니다.</p><p>입력한 정보는 조회와 비교에만 씁니다. 자세한 내용은 <a href="/p/blog-page_04.html">개인정보처리방침</a>에 있습니다.</p></div>
 </div>
 <script>
 (function () {
@@ -2244,9 +2244,9 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
     var ec = d.ecommerce, items = ec && ec.ok ? (ec.items || []) : [], rows = "", note = "";
     function row(k, st, extra) { rows += "<dt>" + k + '</dt><dd><span class="bz-st">' + esc(st) + "</span>" + (extra ? " · " + extra : "") + "</dd>"; }
     if (f && f.bno && !f.used) row("사업자등록번호", f.bno === num ? "같음" : "다름", f.bno === num ? "" : "붙여 넣은 글 " + esc(fmt(f.bno)));
-    if (!ec) note = "통신판매업 신고 정보를 함께 조회하지 않아 다른 칸은 맞춰 보지 못했습니다.";
-    else if (!ec.ok) note = "통신판매업 신고 정보를 불러오지 못해 다른 칸은 맞춰 보지 못했습니다.";
-    else if (!items.length) note = "통신판매업 신고 기록이 없어 다른 칸은 맞춰 보지 못했습니다.";
+    if (!ec) note = "통신판매업 신고 정보를 함께 조회하지 않아 다른 항목은 신고 기록과 비교하지 못했습니다.";
+    else if (!ec.ok) note = "통신판매업 신고 정보를 불러오지 못해 다른 항목은 신고 기록과 비교하지 못했습니다.";
+    else if (!items.length) note = "통신판매업 신고 기록이 없어 다른 항목은 비교하지 못했습니다.";
     else {
       var uc = u ? urlCheck(u, items) : null, i = pickRec(items, uc, f || {}), it = items[i], mt = it.match || {};
       if (u) {
@@ -2341,7 +2341,7 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
       '<h2 tabindex="-1">' + head + "</h2></header>" +
       '<p class="bz-note">' + esc(d.registered ? NOTE : NOTE_GONE) + "</p>" +   /* 미등록 결과도 인쇄본에 안내가 남게 카드 안에 둔다 */
       '<dl class="bz-meta">' + rows + "</dl>" +
-      '<p class="bz-fnote">국세청에 등록된 정보와 30분 주기로 맞춰지며, 새로 개업한 사업자는 반영까지 1~2일이 걸릴 수 있습니다.</p>' +
+      '<p class="bz-fnote">국세청 등록 정보를 30분마다 반영합니다. 새로 개업한 사업자는 반영까지 1~2일이 걸릴 수 있습니다.</p>' +
       ecommerce(d.ecommerce) + compare(num, d, f, u) + verify(d) + nextSteps(d) +
       '<div class="bz-foot"><span>PONTIS BY LAWRIUM CONSULTING · 사업자번호 조회</span><span class="bz-site">lawnomics.com</span><span class="bz-printhead"></span></div>' +
       "</section>" +
@@ -2382,7 +2382,7 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
     }, function (e) {
       if (my !== seq) return;
       track("biz_status", {result: "error"});
-      failed(e && e.name === "AbortError" ? "응답이 늦어 기다리기를 멈췄습니다. 잠시 뒤 다시 시도해 주세요." : "서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      failed(e && e.name === "AbortError" ? "응답이 늦어 조회를 마치지 못했습니다. 잠시 뒤 다시 시도해 주세요." : "서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
     });
   }
   function validate(vf) {
@@ -2404,7 +2404,7 @@ body,.article-wrap{background:#FFFFFF!important;border:0!important}
     }, function (e) {
       if (my !== seq || num !== cur) return;
       track("biz_validate", {result: "error"});
-      say(e && e.name === "AbortError" ? "응답이 늦어 기다리기를 멈췄습니다. 잠시 뒤 다시 시도해 주세요." : "서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+      say(e && e.name === "AbortError" ? "응답이 늦어 조회를 마치지 못했습니다. 잠시 뒤 다시 시도해 주세요." : "서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
     });
   }
   form.addEventListener("submit", function (e) {

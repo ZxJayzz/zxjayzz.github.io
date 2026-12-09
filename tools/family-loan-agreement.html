@@ -2746,8 +2746,8 @@ function calc(){var c=cur();CUR=c;
  if(N>=12){var G=A*RATE,PU=12*M*10000,Dd=Math.max(0,G-PU);
   h+=row('1년 약정 이자(세전)','한 달 이자 × 12',lxWon(12*M))+row('연 4.6%로 계산한 1년 이자','상속세 및 증여세법 제41조의4의 적정 이자율',lxWon(won(G)))
    +row('1년 차이','연 4.6%로 계산한 이자 − 1년 약정 이자(0원보다 작으면 0원)',lxWon(won(Dd)),'sum')
-   +line('첫 12회 약정 이자(세전)와 연 4.6%로 계산한 이자의 차이입니다. 원금이 그대로인 이 한 건의 예정액만 비교하며, 실제로 지급한 이자와 합산 대상 거래에 따라 세법상 이익은 달라질 수 있습니다. <a href="/tools/family-loan-interest.html">가족 간 차용 이자 계산기</a>에서 1년 동안 실제로 지급한 이자를 넣어 다시 계산할 수 있습니다. 원금 자체가 증여인지는 따지지 않고, 증여세액도 계산하지 않습니다.')}
- else h+=line('기간이 1년보다 짧아 1년 차이는 계산하지 않습니다.');
+   +line('첫 12회 약정 이자(세전)와 연 4.6%로 계산한 이자의 차이입니다. 원금이 그대로인 이 한 건에서 내기로 한 이자만 비교한 결과입니다. 실제로 지급한 이자와 합산 대상 거래에 따라 세법상 이익은 달라질 수 있습니다. <a href="/tools/family-loan-interest.html">가족 간 차용 이자 계산기</a>에서 1년 동안 실제로 지급한 이자를 넣어 다시 계산할 수 있습니다. 원금 자체가 증여인지는 따지지 않고, 증여세액도 계산하지 않습니다.')}
+ else h+=line('차용 기간이 1년보다 짧아 1년 동안의 이자 차액은 계산하지 않습니다.');
  $('n_table').innerHTML=h;
  lxFoot('n_foot',[r>0||N>=12?lxRound:'',r>0&&N>=12?'한 달 이자는 원 미만을 버려, 1년 합계가 빌려주는 금액 × 연 이자율보다 몇 원 적을 수 있습니다.':'']);
  $('n_schedsec').hidden=false;if(r>0){$('n_schedlead').textContent=lead(c);$('n_schedbox').innerHTML=sched(c,ALL);var b=$('n_all');b.hidden=N<=shown()+1;b.textContent=ALL?'접기':'모두 보기 ('+N+'회)'}
@@ -2755,7 +2755,7 @@ function calc(){var c=cur();CUR=c;
  stackFit();say(s)}
 function copyText(t){try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok}catch(e){return false}}
 $('n_copy').addEventListener('click',function(){var t=docT(CUR||cur());
- function done(ok){$('n_msg').textContent=ok?'차용증을 복사했습니다.':'차용증을 복사하지 못했습니다. 미리 보기에서 글자를 골라 복사해 주세요.'}
+ function done(ok){$('n_msg').textContent=ok?'차용증을 복사했습니다.':'차용증을 복사하지 못했습니다. 미리 보기에서 내용을 직접 선택해 복사해 주세요.'}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(copyText(t))});else done(copyText(t))});
 $('n_printbtn').addEventListener('click',function(){var c=CUR||cur(),w=null;try{w=window.open('','_blank')}catch(e){w=null}
  if(!w){$('n_msg').textContent='새 창이 막혀 이 화면을 그대로 인쇄합니다.';window.print();return}
@@ -2776,9 +2776,9 @@ calc();
 </script>
 <h2>함께 알아 둘 것</h2>
 <ul>
-<li>이자를 보내는 사람은 받는 사람의 이자소득세를 원천징수하고, 세금을 뗀 달의 다음 달 10일까지 내야 합니다(소득세법 제127조 제1항·제128조 제1항·제129조 제1항). 그날이 토요일·일요일·공휴일·대체공휴일·노동절이면 그 뒤로 이 가운데 어느 것에도 해당하지 않는 첫날까지 냅니다. 일정표의 세금 칸은 소득세 25%와 그 10%인 지방소득세로 계산했습니다.</li>
+<li>이자를 보내는 사람은 받는 사람의 이자소득세를 원천징수하고, 세금을 뗀 달의 다음 달 10일까지 내야 합니다(소득세법 제127조 제1항·제128조 제1항·제129조 제1항). 그날이 토요일·일요일·공휴일·대체공휴일·노동절이면 휴일이 아닌 다음 날까지 냅니다. 일정표의 세금 칸은 소득세 25%와 그 10%인 지방소득세로 계산했습니다.</li>
 <li>이자를 보내는 사람은 이자를 보낸 해의 다음 해 2월 말일까지 이자소득 지급명세서를 세무서에 내야 합니다(소득세법 제164조 제1항).</li>
-<li>증여세를 따질 때 1년 차이는 차용증에 적은 이자가 아니라 실제로 지급한 이자로 계산합니다(상속세 및 증여세법 제41조의4 제1항 제2호). 원금과 이자의 이체 내역, 원천징수 신고·납부 자료를 함께 보관하세요.</li>
+<li>증여세를 따질 때 1년 동안의 이자 차액은 차용증에 적은 이자가 아니라 실제로 지급한 이자로 계산합니다(상속세 및 증여세법 제41조의4 제1항 제2호). 원금과 이자의 이체 내역, 원천징수 신고·납부 자료를 함께 보관해 주세요.</li>
 <li>차용증을 언제 썼는지 나중에 증명하는 방법은 <a href="/2026/08/family-loan-interest-free-limit.html">가족 간 차용증 무이자, 2억 1,700만원까지 될까</a>에 정리했습니다.</li>
 <li>담보, 보증인, 원금 분할 상환처럼 다른 약정이 필요하면 워드 파일을 내려받거나 차용증을 복사해 고쳐 씁니다.</li>
 </ul>
